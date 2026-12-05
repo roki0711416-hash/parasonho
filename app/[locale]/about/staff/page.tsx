@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 import { isLocale } from "../../../lib/i18n/config";
+import { partnerLinks } from "../../../lib/partners";
 import { pageMetadata } from "../../../lib/i18n/metadata";
 import type { Metadata } from "next";
 
@@ -35,6 +37,7 @@ type Staff = {
   career?: string[];
   bio?: string;
   bioParagraphs?: string[];
+  external?: { href: string; label: string };
 };
 
 const staff: Staff[] = [
@@ -52,6 +55,10 @@ const staff: Staff[] = [
       "C.E.União",
     ],
     bio: "日本での競技経験とブラジル現地クラブでのプレー経験を活かし、選手一人ひとりに合った留学プランをコーディネートします。",
+    external: {
+      href: partnerLinks.shimizu.href,
+      label: "パーソナルトレーニングのサイトを見る",
+    },
   },
   {
     name: "松永 ケビン",
@@ -177,6 +184,19 @@ export default function StaffPage() {
               ) : (
                 s.bio && <p className="mt-1 text-xs leading-6 text-[#111111]/55">{s.bio}</p>
               )}
+
+              {s.external ? (
+                <a
+                  href={s.external.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#0A3D2C] underline-offset-4 hover:text-[#7A5A10] hover:underline"
+                >
+                  {s.external.label}
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="sr-only">（新しいタブで開きます）</span>
+                </a>
+              ) : null}
             </div>
           </article>
         ))}

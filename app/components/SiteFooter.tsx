@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Camera, Music2 } from "lucide-react";
+import { Camera, ExternalLink, Music2 } from "lucide-react";
 import { CLUBS_PUBLISHED } from "../lib/clubs";
 import { LINE_URL } from "../lib/contact";
+import { partnerIds, partnerLinks } from "../lib/partners";
 import LineIcon from "./LineIcon";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
@@ -16,6 +17,7 @@ const YOUTUBE_URL = "https://www.youtube.com/channel/UCE_sb8Gl_vGjHHjiN3wNK-Q";
 export default function SiteFooter() {
   const { locale, dict } = useI18n();
   const t = dict.common;
+  const partners = dict.about.partners;
   const lp = (path = "") => localePath(locale, path);
 
   const aboutLinks = [
@@ -121,7 +123,30 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[rgba(10,61,44,0.08)] pt-8 sm:flex-row">
+        <nav aria-label={partners.title} className="mt-10 border-t border-[rgba(10,61,44,0.08)] pt-8">
+          <p className="text-xs font-bold tracking-[0.16em] text-[#7A5A10]">{partners.title}</p>
+          <ul className="mt-3 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-8">
+            {partnerIds.map((id) => (
+              <li key={id}>
+                <a
+                  href={partnerLinks[id].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-base text-[#1C2B24] transition hover:text-[#7A5A10]"
+                >
+                  {partners[id].shortName}
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="sr-only">（{partners.newTab}）</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {locale !== "ja" ? (
+            <p className="mt-1 text-xs leading-5 text-[#111111]/50">{partners.japaneseSiteNote}</p>
+          ) : null}
+        </nav>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[rgba(10,61,44,0.08)] pt-8 sm:flex-row">
           <p className="text-[10px] font-semibold tracking-[0.25em] text-[#111111]/35">{t.globalTagline}</p>
           <p className="text-xs text-[#111111]/50" suppressHydrationWarning>
             © {new Date().getFullYear()} {t.operator.copyright}

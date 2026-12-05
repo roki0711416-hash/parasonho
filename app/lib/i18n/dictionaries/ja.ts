@@ -452,6 +452,33 @@ const ja = {
     },
     support: { title: "サポート内容" },
     staff: { title: "スタッフ紹介" },
+    partners: {
+      eyebrow: "PARTNERS",
+      title: "提携サービス",
+      lead: "渡航前の準備や、プレーの記録に役立つサービスです。Para Sonhoのスタッフと提携先が運営しています。",
+      japaneseSiteNote: "リンク先のサイトは日本語です。",
+      visit: "サイトを見る",
+      newTab: "新しいタブで開きます",
+      shimizu: {
+        kind: "パーソナル指導",
+        reading: "しみず ひろき",
+        name: "清水 裕基 サッカーパーソナルトレーニング",
+        relation: "Para Sonhoのスタッフ／提携コーチ",
+        description:
+          "渡航前の準備として、元ブラジル州1部リーグのプロ選手からマンツーマンの指導を受けられます。全国対応。",
+        imageAlt: "ボールを扱う清水裕基",
+        shortName: "清水 裕基 パーソナルトレーニング",
+      },
+      footlink: {
+        kind: "選手の発掘・成長",
+        reading: "",
+        name: "FOOTLINK",
+        relation: "アマチュアサッカー選手の発掘・成長を支えるWebサービス",
+        description: "プレー動画や成長記録をプロフィールに載せて、スカウトやチームに見てもらえます。",
+        imageAlt: "FOOTLINKのロゴ",
+        shortName: "FOOTLINK",
+      },
+    },
   },
   comingSoon: {
     title: "準備中",

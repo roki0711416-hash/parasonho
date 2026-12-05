@@ -452,6 +452,34 @@ const pt = {
     },
     support: { title: "Suporte" },
     staff: { title: "Equipe" },
+    partners: {
+      eyebrow: "PARTNERS",
+      title: "Serviços parceiros",
+      lead: "Serviços da equipe e dos parceiros do Para Sonho para a preparação da viagem e para registrar a evolução do jogador.",
+      japaneseSiteNote: "Os sites vinculados estão em japonês.",
+      visit: "Acessar o site",
+      newTab: "Abre em uma nova aba",
+      shimizu: {
+        kind: "Treino personalizado",
+        reading: "清水 裕基",
+        name: "Treino personalizado de futebol com Hiroki Shimizu",
+        relation: "Staff e treinador parceiro do Para Sonho",
+        description:
+          "Antes da viagem, treine individualmente com um ex-profissional que atuou na primeira divisão estadual do Brasil. Atendimento em todo o Japão.",
+        imageAlt: "Hiroki Shimizu treinando com a bola",
+        shortName: "Treino com Hiroki Shimizu",
+      },
+      footlink: {
+        kind: "Descoberta de jogadores",
+        reading: "",
+        name: "FOOTLINK",
+        relation: "Serviço web que apoia a descoberta e o crescimento de jogadores amadores",
+        description:
+          "Publique vídeos de jogo e o registro da sua evolução no perfil, para que olheiros e equipes possam ver o seu futebol.",
+        imageAlt: "Logotipo do FOOTLINK",
+        shortName: "FOOTLINK",
+      },
+    },
   },
   comingSoon: {
     title: "Em breve",
