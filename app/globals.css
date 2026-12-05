@@ -443,8 +443,8 @@ body {
   --ps-gold-hover: #e8b423;
   --ps-gold-soft: #f0d78a;
   --ps-gold-deep: #a67c0f;
-  --ps-cta: #06c755;
-  --ps-cta-hover: #05a847;
+  --ps-cta: #0b7a3a;
+  --ps-cta-hover: #096832;
   --ps-green: #0a3d2c;
   --ps-green-mid: #0f5a40;
 }
@@ -989,4 +989,46 @@ body {
   text-shadow:
     0 2px 14px rgba(20, 33, 61, 0.75),
     0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid #7a5a10;
+  outline-offset: 3px;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  html {
+    scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ps-card:hover,
+  .ps-btn-line:hover,
+  .ps-btn-gold:hover,
+  .ps-btn-ghost:hover,
+  .ps-btn-ghost-light:hover,
+  .group:hover .ps-media-zoom {
+    transform: none;
+  }
 }

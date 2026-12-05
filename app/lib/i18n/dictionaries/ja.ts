@@ -1,3 +1,5 @@
+import landing from "./landing/ja";
+
 const ja = {
   meta: {
     siteTitle: "Para Sonho｜ブラジルサッカー留学・海外サッカー挑戦サポート",
@@ -246,6 +248,7 @@ const ja = {
       pagination: "スライダーのページ",
       page: "ページ",
     },
+    landing,
   },
   service: {
     metaTitle: "サービス内容｜ブラジルサッカー留学のサポート一覧",

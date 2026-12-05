@@ -1,3 +1,5 @@
+import landing from "./landing/ko";
+
 const ko = {
   meta: {
     siteTitle: "Para Sonho｜브라질 축구 유학·해외 축구 도전 지원",
@@ -246,6 +248,7 @@ const ko = {
       pagination: "슬라이더 페이지",
       page: "페이지",
     },
+    landing,
   },
   service: {
     metaTitle: "서비스 내용｜브라질 축구 유학 지원 일람",

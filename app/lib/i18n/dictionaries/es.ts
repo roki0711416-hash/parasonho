@@ -1,3 +1,5 @@
+import landing from "./landing/es";
+
 const es = {
   meta: {
     siteTitle: "Para Sonho | Intercambio de Fútbol en Brasil y Apoyo al Desafío Global",
@@ -246,6 +248,7 @@ const es = {
       pagination: "Páginas del slider",
       page: "Página",
     },
+    landing,
   },
   service: {
     metaTitle: "Servicios | Resumen del apoyo al intercambio de fútbol en Brasil",
