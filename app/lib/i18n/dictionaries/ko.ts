@@ -452,6 +452,33 @@ const ko = {
     },
     support: { title: "지원 내용" },
     staff: { title: "스태프 소개" },
+    partners: {
+      eyebrow: "PARTNERS",
+      title: "제휴 서비스",
+      lead: "출국 준비와 성장 기록에 도움이 되는, Para Sonho 스태프와 제휴처의 서비스입니다.",
+      japaneseSiteNote: "링크된 사이트는 일본어입니다.",
+      visit: "사이트 보기",
+      newTab: "새 탭에서 열립니다",
+      shimizu: {
+        kind: "개인 지도",
+        reading: "清水 裕基",
+        name: "시미즈 히로키 축구 퍼스널 트레이닝",
+        relation: "Para Sonho 스태프／제휴 코치",
+        description:
+          "출국 전 준비로, 브라질 주 1부 리그에서 뛴 전 프로 선수에게 일대일 지도를 받을 수 있습니다. 일본 전국에서 이용할 수 있습니다.",
+        imageAlt: "공을 다루며 훈련하는 시미즈 히로키",
+        shortName: "시미즈 히로키 퍼스널",
+      },
+      footlink: {
+        kind: "선수 발굴과 성장",
+        reading: "",
+        name: "FOOTLINK",
+        relation: "아마추어 축구 선수의 발굴과 성장을 돕는 웹 서비스",
+        description: "경기 영상과 성장 기록을 프로필에 올려, 스카우트와 팀이 경기를 볼 수 있습니다.",
+        imageAlt: "FOOTLINK 로고",
+        shortName: "FOOTLINK",
+      },
+    },
   },
   comingSoon: {
     title: "준비 중",

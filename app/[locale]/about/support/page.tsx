@@ -1,4 +1,7 @@
+import { notFound } from "next/navigation";
+import PartnerServices from "../../../components/PartnerServices";
 import { isLocale } from "../../../lib/i18n/config";
+import { getDictionary } from "../../../lib/i18n/get-dictionary";
 import { pageMetadata } from "../../../lib/i18n/metadata";
 import type { Metadata } from "next";
 
@@ -17,7 +20,11 @@ export async function generateMetadata({
   );
 }
 
-export default function SupportPage() {
+export default async function SupportPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = await getDictionary(locale);
+
   const items = [
     { t: "渡航前サポート", d: "ビザ・航空券・持ち物・生活オリエンテーション。" },
     { t: "現地生活サポート", d: "到着後の生活立ち上げや現地での困りごとに対応。" },
@@ -42,6 +49,8 @@ export default function SupportPage() {
           </div>
         ))}
       </div>
+
+      <PartnerServices copy={dict.about.partners} locale={locale} variant="embedded" />
     </>
   );
 }

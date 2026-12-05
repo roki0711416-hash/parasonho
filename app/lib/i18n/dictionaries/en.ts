@@ -452,6 +452,33 @@ const en = {
     },
     support: { title: "Support" },
     staff: { title: "Staff" },
+    partners: {
+      eyebrow: "PARTNERS",
+      title: "Partner services",
+      lead: "Services from Para Sonho staff and partners, for preparing before the trip and keeping a record of your progress.",
+      japaneseSiteNote: "The linked sites are in Japanese.",
+      visit: "Visit the site",
+      newTab: "Opens in a new tab",
+      shimizu: {
+        kind: "Personal coaching",
+        reading: "清水 裕基",
+        name: "Hiroki Shimizu Personal Football Training",
+        relation: "Para Sonho staff and partner coach",
+        description:
+          "Before you travel, train one-to-one with a former professional who played in a Brazilian state first division. Available across Japan.",
+        imageAlt: "Hiroki Shimizu training with the ball",
+        shortName: "Hiroki Shimizu Training",
+      },
+      footlink: {
+        kind: "Player discovery",
+        reading: "",
+        name: "FOOTLINK",
+        relation: "A web service that helps amateur players get discovered and keep growing",
+        description: "Put match clips and a record of your progress on your profile so scouts and teams can see your game.",
+        imageAlt: "FOOTLINK logo",
+        shortName: "FOOTLINK",
+      },
+    },
   },
   comingSoon: {
     title: "Coming soon",

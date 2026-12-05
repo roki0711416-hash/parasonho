@@ -6,6 +6,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import Reveal from "./Reveal";
 import HomeHero from "./home/HomeHero";
+import PartnerServices from "./PartnerServices";
 import ConsultationSection from "./ConsultationSection";
 import PricingNote from "./PricingNote";
 import { LINE_URL } from "../lib/contact";
@@ -335,6 +336,8 @@ export default function HomePage() {
             <p className="mt-1 text-base leading-6 text-[#1C2B24]">{landing.staff.moreBody}</p>
           </div>
         </section>
+
+        <PartnerServices copy={dict.about.partners} locale={locale} variant="home" />
 
         <section id="faq" className="scroll-mt-24 bg-white py-10 sm:py-14 lg:py-16">
           <div className="ps-container max-w-3xl">
