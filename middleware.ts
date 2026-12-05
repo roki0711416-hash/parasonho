@@ -51,6 +51,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|images/|parasonho-logo|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|txt|xml|json|html|woff|woff2|ttf)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|images/|parasonho-logo|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|pdf|txt|xml|json|html|woff|woff2|ttf)$).*)",
   ],
 };
