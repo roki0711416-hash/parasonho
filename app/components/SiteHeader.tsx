@@ -32,7 +32,7 @@ export default function SiteHeader() {
     ...(CLUBS_PUBLISHED ? [{ href: lp("/clubs"), label: t.nav.clubs }] : []),
     { href: lp("/about/support"), label: t.nav.support },
     { href: `${lp()}#faq`, label: t.nav.faq },
-    { href: `${lp()}#contact`, label: isJapanese ? "お問い合わせ" : t.cta.formInquiry },
+    { href: `${lp()}#contact`, label: t.nav.contact },
   ];
 
   const socialLinks = [

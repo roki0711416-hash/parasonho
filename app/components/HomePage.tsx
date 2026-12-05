@@ -8,8 +8,9 @@ import SiteFooter from "./SiteFooter";
 import Reveal from "./Reveal";
 import HomeHero from "./home/HomeHero";
 import TickerBar from "./TickerBar";
+import ConsultationSection from "./ConsultationSection";
+import PricingNote from "./PricingNote";
 import { clubs } from "../lib/clubs";
-import { GFORM_URL } from "../lib/contact";
 import { LOCAL_NETWORK_CTA_IMAGE } from "../lib/local-network";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
@@ -192,7 +193,7 @@ function SectionHeading({
   );
 }
 
-function ChallengeCta({ id }: { id?: string }) {
+function ChallengeCta({ id, title, label, href }: { id?: string; title: string; label: string; href: string }) {
   return (
     <section id={id} className="relative overflow-hidden">
       <div className="absolute inset-0">
@@ -207,19 +208,15 @@ function ChallengeCta({ id }: { id?: string }) {
       </div>
       <div className="ps-container relative z-10 py-20 text-center sm:py-24">
         <h2 className="text-[clamp(1.8rem,5vw,3.2rem)] font-black tracking-tight text-white">
-          ブラジルへの挑戦を、
-          <br className="sm:hidden" />
-          ここから始めよう。
+          {title}
         </h2>
         <div className="mx-auto mt-10 flex w-full max-w-md justify-center">
-          <a
-            href={GFORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={href}
             className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/18 sm:w-auto sm:min-w-[240px] sm:text-base"
           >
-            お問い合わせフォーム
-          </a>
+            {label}
+          </Link>
         </div>
       </div>
     </section>
@@ -259,6 +256,8 @@ export default function HomePage() {
       <main id="top">
         <HomeHero
           programsHref={`${lp()}#programs`}
+          inquiryHref={`${lp()}#contact`}
+          inquiryLabel={c.cta.formInquiry}
           title1={
             isJapanese ? (
               <>
@@ -416,27 +415,42 @@ export default function HomePage() {
                         ))}
                       </ul>
                       <div className="mt-5 rounded-xl bg-[#F4F6F5] px-4 py-3.5">
-                        <p className="text-[11px] font-bold tracking-[0.18em] text-[#D4A017]">料金</p>
-                        <p className="mt-1 text-base font-black text-[#0A3D2C] lg:text-lg">個別見積もり</p>
-                        <p className="mt-1 text-sm leading-6 text-[#111111]/65">
-                          期間・内容に応じて個別にご案内します。
-                        </p>
+                        <p className="text-[11px] font-bold tracking-[0.18em] text-[#D4A017]">{c.pricing.cardLabel}</p>
+                        <p className="mt-1 text-base font-black text-[#0A3D2C] lg:text-lg">{c.pricing.cardValue}</p>
+                        <p className="mt-1 text-sm leading-6 text-[#111111]/65">{c.pricing.cardNote}</p>
                       </div>
                       <Link
-                        href={program.id === "pro" ? lp(program.href) : `${lp()}${program.href}`}
+                        href={program.id === "pro" ? lp(program.href) : `${lp()}#contact`}
                         className="mt-5 inline-flex text-sm font-bold text-[#0A3D2C] underline-offset-4 transition hover:text-[#D4A017] hover:underline"
                       >
-                        {program.id === "pro" ? "プロテスト詳細を見る →" : "詳しく相談する →"}
+                        {program.id === "pro"
+                          ? isJapanese
+                            ? "プロテスト詳細を見る →"
+                            : h.proTest.cardButton
+                          : c.consult.cardCta}
                       </Link>
                     </div>
                   </article>
                 </Reveal>
               ))}
             </div>
+
+            <div id="pricing" className="mt-10 scroll-mt-24">
+              <PricingNote />
+            </div>
           </div>
         </section>
 
-        <ChallengeCta id="contact-mid" />
+        <ChallengeCta
+          id="contact-mid"
+          title={
+            isJapanese
+              ? "ブラジルへの挑戦を、ここから始めよう。"
+              : `${c.footer.challengeTitle1} ${c.footer.challengeTitle2}`
+          }
+          label={c.cta.formInquiry}
+          href={`${lp()}#contact`}
+        />
 
         {/* CLUBS */}
         <section id="clubs-home" className="ps-section">
@@ -646,7 +660,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <ChallengeCta id="contact" />
+        <ConsultationSection />
       </main>
 
       <SiteFooter />

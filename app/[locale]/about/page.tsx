@@ -1,11 +1,22 @@
 import Link from "next/link";
+import { isLocale } from "../../lib/i18n/config";
+import { pageMetadata } from "../../lib/i18n/metadata";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Para Sonhoについて",
-  description:
-    "Para Sonho（パラソーニョ）は、本場ブラジルを舞台にしたサッカー留学・海外サッカー挑戦サポートブランドです。会社概要・サポート内容・スタッフをご紹介します。",
-  alternates: { canonical: "/about" },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return pageMetadata(
+    locale,
+    "/about",
+    "Para Sonhoについて",
+    "Para Sonho（パラソーニョ）は、本場ブラジルを舞台にしたサッカー留学・海外サッカー挑戦サポートブランドです。運営者情報・サポート内容・スタッフをご紹介します。",
+  );
+}
 
 export default function AboutIndex() {
   const sections = [

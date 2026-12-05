@@ -1,11 +1,22 @@
 import Image from "next/image";
+import { isLocale } from "../../../lib/i18n/config";
+import { pageMetadata } from "../../../lib/i18n/metadata";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "スタッフ紹介",
-  description:
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return pageMetadata(
+    locale,
+    "/about/staff",
+    "スタッフ紹介",
     "Para Sonho（パラソーニョ）のスタッフ紹介。ブラジル現地・日本の両拠点でサッカー留学をサポートするメンバーをご紹介します。",
-  alternates: { canonical: "/about/staff" },
-};
+  );
+}
 
 type Staff = {
   name: string;

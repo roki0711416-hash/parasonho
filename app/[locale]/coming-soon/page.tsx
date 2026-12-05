@@ -1,16 +1,32 @@
-export const metadata = {
-  title: "準備中｜Para Sonho / パラソーニョ",
-  description:
+import { isLocale } from "../../lib/i18n/config";
+import { getDictionary } from "../../lib/i18n/get-dictionary";
+import { pageMetadata } from "../../lib/i18n/metadata";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const base = await pageMetadata(
+    locale,
+    "/coming-soon",
+    "準備中",
     "Para Sonho（パラソーニョ）は現在オープン準備中です。ブラジルサッカー留学・海外サッカー挑戦サポートを近日公開予定。",
-  robots: { index: false, follow: false },
-};
+  );
+  return { ...base, robots: { index: false, follow: false } };
+}
 
 const LINE_URL = "https://line.me/R/ti/p/@593loohp";
 const INSTAGRAM_URL = "https://www.instagram.com/para_sonho/";
 const X_URL = "https://x.com/Para_Sonho";
 const TIKTOK_URL = "https://www.tiktok.com/@para.sonho";
 
-export default function ComingSoonPage() {
+export default async function ComingSoonPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const dict = isLocale(locale) ? await getDictionary(locale) : null;
   return (
     <div className="ps-page relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white px-6 text-center">
       <div
@@ -72,7 +88,7 @@ export default function ComingSoonPage() {
         </div>
 
         <p className="mt-12 text-[10px] tracking-wide text-[#111111]/30">
-          © {new Date().getFullYear()} Para Sonho / パラソーニョ
+          © {new Date().getFullYear()} {dict?.common.operator.copyright ?? "松永 ケビン（Para Sonho）"}
         </p>
       </div>
     </div>

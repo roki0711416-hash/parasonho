@@ -54,7 +54,6 @@ export default function WhyChooseSection() {
             align="center"
             stacked
             lineLabel={dict.common.cta.brazilStudyFree}
-            formLabel={dict.common.cta.formApply}
             className="mx-auto mt-14 max-w-sm sm:max-w-[360px]"
           />
         </Reveal>

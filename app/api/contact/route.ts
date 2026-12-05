@@ -76,11 +76,11 @@ export async function POST(req: Request) {
     .join("\n");
 
   if (!apiKey) {
-    // 開発時や未設定時はログ出力にとどめ、200で返す（フロントは成功扱い）
-    console.warn("[contact] RESEND_API_KEY が未設定のため、送信内容をログに出力します。");
-    console.log("[contact] To:", toEmail);
-    console.log(text);
-    return NextResponse.json({ ok: true, delivered: false });
+    console.warn("[contact] RESEND_API_KEY が未設定のため送信しません。");
+    return NextResponse.json(
+      { message: "メール送信の設定が未完了です。LINEからご連絡ください。" },
+      { status: 503 },
+    );
   }
 
   try {
