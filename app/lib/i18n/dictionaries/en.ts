@@ -1,3 +1,5 @@
+import landing from "./landing/en";
+
 const en = {
   meta: {
     siteTitle: "Para Sonho | Brazil Football Study Abroad & Global Football Challenge Support",
@@ -246,6 +248,7 @@ const en = {
       pagination: "Slider pages",
       page: "Page",
     },
+    landing,
   },
   service: {
     metaTitle: "Services | Brazil Football Study Abroad Support Overview",

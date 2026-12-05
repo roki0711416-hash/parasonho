@@ -42,7 +42,7 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[rgba(10,61,44,0.14)] bg-white px-4 py-3 text-sm text-[#111111] placeholder:text-[#111111]/35 focus:border-[#0A3D2C] focus:outline-none focus:ring-2 focus:ring-[#0A3D2C]/15";
+    "min-h-12 w-full rounded-xl border border-[rgba(10,61,44,0.14)] bg-white px-4 py-3 text-base text-[#111111] placeholder:text-[#111111]/45 focus:border-[#0A3D2C] focus:outline-none focus:ring-2 focus:ring-[#0A3D2C]/20";
   const labelClass = "mb-2 block text-sm font-semibold text-[#0A3D2C]";
   const requiredBadge = (
     <span className="ml-1 rounded bg-[#0A3D2C] px-1.5 py-0.5 align-middle text-[10px] font-bold text-white">
@@ -51,7 +51,7 @@ export default function ContactForm() {
   );
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-6 shadow-sm sm:p-8" noValidate>
+    <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-5 shadow-sm sm:p-8" noValidate>
       <h3 className="text-lg font-black text-[#0A3D2C]">{consult.formTitle}</h3>
       <div className="mt-5 grid gap-5">
         <div>
@@ -96,7 +96,7 @@ export default function ContactForm() {
             {consult.message}
             {requiredBadge}
           </label>
-          <textarea id="consult-message" name="message" required rows={5} className={inputClass} />
+          <textarea id="consult-message" name="message" required rows={3} className={inputClass} />
         </div>
       </div>
 

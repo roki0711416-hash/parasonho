@@ -34,12 +34,9 @@ export default function LocalNetworkSlider() {
   const visible = useVisibleCount();
   const maxIndex = Math.max(0, slides.length - visible);
   const [index, setIndex] = useState(0);
+  const safeIndex = Math.min(index, maxIndex);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    setIndex((current) => Math.min(current, maxIndex));
-  }, [maxIndex]);
 
   const goTo = useCallback(
     (next: number) => {
@@ -48,8 +45,8 @@ export default function LocalNetworkSlider() {
     [maxIndex],
   );
 
-  const prev = useCallback(() => goTo(index - 1), [goTo, index]);
-  const next = useCallback(() => goTo(index + 1), [goTo, index]);
+  const prev = useCallback(() => goTo(safeIndex - 1), [goTo, safeIndex]);
+  const next = useCallback(() => goTo(safeIndex + 1), [goTo, safeIndex]);
 
   useEffect(() => {
     if (paused || maxIndex === 0) return;
@@ -96,7 +93,7 @@ export default function LocalNetworkSlider() {
             <div
               className="flex transition-transform duration-500 ease-out"
               style={{
-                transform: `translateX(-${(index * 100) / visible}%)`,
+                transform: `translateX(-${(safeIndex * 100) / visible}%)`,
               }}
             >
               {slides.map((slide) => (
@@ -132,7 +129,7 @@ export default function LocalNetworkSlider() {
               <button
                 type="button"
                 onClick={prev}
-                disabled={index === 0}
+                disabled={safeIndex === 0}
                 aria-label={t.prev}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-white text-[#14213D] transition hover:border-[#F5B041]/50 hover:text-[#F5B041] disabled:cursor-not-allowed disabled:opacity-35"
               >
@@ -141,7 +138,7 @@ export default function LocalNetworkSlider() {
               <button
                 type="button"
                 onClick={next}
-                disabled={index >= maxIndex}
+                disabled={safeIndex >= maxIndex}
                 aria-label={t.next}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-white text-[#14213D] transition hover:border-[#F5B041]/50 hover:text-[#F5B041] disabled:cursor-not-allowed disabled:opacity-35"
               >
@@ -155,11 +152,11 @@ export default function LocalNetworkSlider() {
                   key={i}
                   type="button"
                   role="tab"
-                  aria-selected={i === index}
+                  aria-selected={i === safeIndex}
                   aria-label={`${t.page} ${i + 1}`}
                   onClick={() => goTo(i)}
                   className={`h-2.5 rounded-full transition ${
-                    i === index ? "w-6 bg-[#F5B041]" : "w-2.5 bg-[#14213D]/20 hover:bg-[#14213D]/35"
+                    i === safeIndex ? "w-6 bg-[#F5B041]" : "w-2.5 bg-[#14213D]/20 hover:bg-[#14213D]/35"
                   }`}
                 />
               ))}

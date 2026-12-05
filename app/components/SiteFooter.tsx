@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { Camera, Music2 } from "lucide-react";
 import { CLUBS_PUBLISHED } from "../lib/clubs";
+import { LINE_URL } from "../lib/contact";
+import LineIcon from "./LineIcon";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
 
@@ -11,14 +13,7 @@ const X_URL = "https://x.com/Para_Sonho";
 const TIKTOK_URL = "https://www.tiktok.com/@para.sonho";
 const YOUTUBE_URL = "https://www.youtube.com/channel/UCE_sb8Gl_vGjHHjiN3wNK-Q";
 
-interface SiteFooterProps {
-  /** @deprecated CTAはHomePage側で表示。互換のため残置 */
-  showChallengeCta?: boolean;
-  challengeImageSrc?: string;
-  challengeImageClassName?: string;
-}
-
-export default function SiteFooter(_props: SiteFooterProps = {}) {
+export default function SiteFooter() {
   const { locale, dict } = useI18n();
   const t = dict.common;
   const lp = (path = "") => localePath(locale, path);
@@ -39,18 +34,27 @@ export default function SiteFooter(_props: SiteFooterProps = {}) {
 
   return (
     <footer className="border-t border-[rgba(10,61,44,0.08)] bg-white">
-      <div className="ps-container py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="ps-container py-10 sm:py-14">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="text-lg font-black tracking-tight text-[#0A3D2C]">{t.brand}</p>
             <p className="ps-lead mt-3 max-w-sm text-sm">{t.footer.description}</p>
-            <p className="mt-4 text-sm leading-6 text-[#111111]/70">
+            <p className="mt-4 text-base leading-7 text-[#1C2B24]">
               {t.operator.operatorLabel}: {t.operator.operatorValue}
               <br />
               {t.operator.representativeLabel}: {t.operator.representativeValue}
               <br />
               {t.operator.locationLabel}: {t.operator.locationValue}
             </p>
+            <a
+              href={LINE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B7A3A] px-4 text-base font-bold text-white transition hover:bg-[#096832]"
+            >
+              <LineIcon className="h-5 w-5" />
+              {t.cta.lineFree}
+            </a>
             <div className="mt-6 flex items-center gap-3">
               {[
                 { href: INSTAGRAM_URL, label: "Instagram", icon: <Camera className="h-5 w-5" /> },
@@ -88,12 +92,13 @@ export default function SiteFooter(_props: SiteFooterProps = {}) {
             </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-4 md:contents">
           <nav>
-            <p className="text-[10px] font-bold tracking-[0.25em] text-[#D4A017]">{t.contents}</p>
-            <ul className="mt-4 space-y-3 text-sm">
+            <p className="text-[10px] font-bold tracking-[0.25em] text-[#7A5A10]">{t.contents}</p>
+            <ul className="mt-3 text-base">
               {siteLinks.map((link) => (
                 <li key={`${link.href}-${link.label}`}>
-                  <Link href={link.href} className="text-[#111111]/70 transition hover:text-[#0A3D2C]">
+                  <Link href={link.href} className="inline-flex min-h-11 items-center text-[#1C2B24] transition hover:text-[#7A5A10]">
                     {link.label}
                   </Link>
                 </li>
@@ -102,17 +107,18 @@ export default function SiteFooter(_props: SiteFooterProps = {}) {
           </nav>
 
           <nav>
-            <p className="text-[10px] font-bold tracking-[0.25em] text-[#D4A017]">{t.about}</p>
-            <ul className="mt-4 space-y-3 text-sm">
+            <p className="text-[10px] font-bold tracking-[0.25em] text-[#7A5A10]">{t.about}</p>
+            <ul className="mt-3 text-base">
               {aboutLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[#111111]/70 transition hover:text-[#0A3D2C]">
+                  <Link href={link.href} className="inline-flex min-h-11 items-center text-[#1C2B24] transition hover:text-[#7A5A10]">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
+          </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[rgba(10,61,44,0.08)] pt-8 sm:flex-row">

@@ -1,129 +1,70 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import LineIcon from "../LineIcon";
+import { homeMedia } from "../../lib/home-media";
+import type { Dictionary } from "../../lib/i18n/dictionaries/types";
 
-const SLIDES = [
-  {
-    src: "/images/ヒーロー画像.png",
-    alt: "スタジアムへ向かうサッカー選手",
-    position: "object-[center_28%]",
-  },
-  {
-    src: "/images/local-network/cta-background.webp",
-    alt: "提携クラブ関係者との交流風景",
-    position: "object-[center_18%]",
-  },
-  {
-    src: "/images/IMG_5800.jpg",
-    alt: "ブラジル現地でのトレーニング風景",
-    position: "object-[center_35%]",
-  },
-  {
-    src: "/images/clubs/apafut/grass-field.jpg",
-    alt: "APAFUTの天然芝グラウンド",
-    position: "object-[center_40%]",
-  },
-];
+type HeroCopy = Dictionary["home"]["landing"]["hero"];
 
 type HomeHeroProps = {
-  programsHref: string;
-  inquiryHref: string;
-  inquiryLabel: string;
-  title1: ReactNode;
-  title2: string;
-  lead: string;
-  programsLabel: string;
+  hero: HeroCopy;
+  lineUrl: string;
+  lineLabel: string;
+  formHref: string;
 };
 
-export default function HomeHero({
-  programsHref,
-  inquiryHref,
-  inquiryLabel,
-  title1,
-  title2,
-  lead,
-  programsLabel,
-}: HomeHeroProps) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % SLIDES.length);
-    }, 7000);
-    return () => window.clearInterval(id);
-  }, []);
-
+export default function HomeHero({ hero, lineUrl, lineLabel, formHref }: HomeHeroProps) {
   return (
-    <section className="relative min-h-[92svh] w-full overflow-hidden sm:min-h-[100svh]">
-      {SLIDES.map((slide, i) => (
-        <div
-          key={slide.src}
-          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${
-            i === index ? "opacity-100" : "opacity-0"
-          }`}
-          aria-hidden={i !== index}
-        >
-          <Image
-            src={slide.src}
-            alt={slide.alt}
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            className={`object-cover ${slide.position}`}
-          />
-        </div>
-      ))}
-
+    <section className="relative h-[calc(100svh-4.625rem)] w-full overflow-hidden sm:h-auto sm:min-h-[calc(100svh-4.75rem)]">
+      <Image
+        src={homeMedia.hero.src}
+        alt={hero.imageAlt}
+        fill
+        priority
+        sizes="100vw"
+        className={`object-cover ${homeMedia.hero.className}`}
+      />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#061910]/90 via-[#061910]/45 to-[#061910]/25"
+        className="absolute inset-0 bg-gradient-to-t from-[#061910]/90 via-[#061910]/48 to-[#061910]/28"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#061910]/55 via-transparent to-transparent"
+        className="absolute inset-0 hidden bg-gradient-to-r from-[#061910]/55 via-[#061910]/15 to-transparent sm:block"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[92svh] w-full max-w-7xl flex-col justify-end px-5 pb-16 pt-28 sm:min-h-[100svh] sm:justify-center sm:px-8 sm:pb-24 sm:pt-32">
-        <h1 className="br-animate br-animate-delay-1 mt-5 max-w-5xl text-[clamp(2.1rem,6.4vw,4.4rem)] font-black leading-[1.12] tracking-tight text-white">
-          {title1}
-        </h1>
-        <p className="br-animate br-animate-delay-1 mt-4 max-w-3xl text-[clamp(1.05rem,3.2vw,1.65rem)] font-bold leading-snug text-white/92">
-          {title2}
-        </p>
-        <p className="br-animate br-animate-delay-2 mt-5 max-w-xl text-sm leading-7 text-white/75 sm:mt-6 sm:text-base sm:leading-8">
-          {lead}
-        </p>
-
-        <div className="br-animate br-animate-delay-3 mt-8 flex w-full max-w-xl flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center">
-          <Link
-            href={programsHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-black tracking-wide text-[#0A3D2C] transition hover:-translate-y-0.5 hover:bg-[#F4F6F5] sm:text-base"
-          >
-            {programsLabel}
-          </Link>
-          <Link
-            href={inquiryHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/18 sm:text-base"
-          >
-            {inquiryLabel}
-          </Link>
-        </div>
-
-        <div className="mt-10 flex gap-2" aria-label="ヒーロー画像のページ">
-          {SLIDES.map((slide, i) => (
-            <button
-              key={slide.src}
-              type="button"
-              aria-label={`スライド ${i + 1}`}
-              aria-current={i === index}
-              onClick={() => setIndex(i)}
-              className={`h-1.5 rounded-full transition ${
-                i === index ? "w-8 bg-[#E8B423]" : "w-3 bg-white/35 hover:bg-white/55"
-              }`}
-            />
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-5 pb-24 pt-5 sm:h-auto sm:min-h-[calc(100svh-4.75rem)] sm:justify-center sm:px-8 sm:pb-20 sm:pt-24">
+        <p className="br-animate text-xs font-bold tracking-[0.28em] text-[#F0D78A]">{hero.eyebrow}</p>
+        <h1 className="br-animate br-animate-delay-1 mt-3 max-w-5xl text-[clamp(2.15rem,7vw,4.6rem)] font-extrabold leading-[1.08] tracking-tight text-white">
+          {hero.titleLines.map((line, index) => (
+            <span key={line} className="block sm:inline">
+              {index > 0 && <span className="hidden sm:inline"> </span>}
+              {line}
+            </span>
           ))}
+        </h1>
+        <p className="br-animate br-animate-delay-1 mt-3 max-w-3xl text-[clamp(1.05rem,2.4vw,1.45rem)] font-bold leading-snug text-white">
+          {hero.subtitle}
+        </p>
+        <p className="br-animate br-animate-delay-2 mt-3 max-w-xl text-base leading-7 text-white/88">{hero.lead}</p>
+
+        <div className="br-animate br-animate-delay-3 mt-6 flex w-full max-w-xl flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
+          <a
+            href={lineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0B7A3A] px-6 text-base font-bold text-white shadow-[0_12px_30px_-16px_rgba(0,0,0,0.8)] transition motion-safe:hover:-translate-y-0.5 hover:bg-[#096832]"
+          >
+            <LineIcon className="h-5 w-5" />
+            {lineLabel}
+          </a>
+          <a
+            href={formHref}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-base font-bold text-white backdrop-blur-sm transition motion-safe:hover:-translate-y-0.5 hover:bg-white/20"
+          >
+            {hero.secondaryCta}
+          </a>
         </div>
       </div>
     </section>

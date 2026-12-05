@@ -1,3 +1,5 @@
+import landing from "./landing/zh";
+
 const zh = {
   meta: {
     siteTitle: "Para Sonho｜巴西足球留学·海外足球挑战支持",
@@ -245,6 +247,7 @@ const zh = {
       pagination: "轮播页码",
       page: "页",
     },
+    landing,
   },
   service: {
     metaTitle: "服务内容｜巴西足球留学支持一览",

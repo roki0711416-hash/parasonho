@@ -119,7 +119,7 @@ export default function SiteHeader() {
               aria-haspopup="menu"
               aria-expanded={openDesktop}
               onClick={() => setOpenDesktop((v) => !v)}
-              className="inline-flex items-center gap-1 text-[#0A3D2C]/85 transition hover:text-[#D4A017]"
+              className="inline-flex min-h-11 items-center gap-1 px-1 text-[#0A3D2C] transition hover:text-[#7A5A10]"
             >
               {isJapanese ? "Para Sonhoについて" : t.aboutParaSonho}
               <svg
@@ -152,7 +152,7 @@ export default function SiteHeader() {
                       <Link
                         href={item.href}
                         role="menuitem"
-                        className="block px-4 py-2.5 text-sm transition hover:bg-[#F4F6F5] hover:text-[#D4A017]"
+                        className="flex min-h-11 items-center px-4 text-sm transition hover:bg-[#F4F6F5] hover:text-[#7A5A10]"
                       >
                         {item.label}
                       </Link>
@@ -169,7 +169,7 @@ export default function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[#0A3D2C]/85 transition hover:text-[#D4A017]"
+                className="inline-flex min-h-11 items-center px-1 text-[#0A3D2C] transition hover:text-[#7A5A10]"
               >
                 {item.label}
               </Link>
@@ -184,12 +184,18 @@ export default function SiteHeader() {
           <div className="md:hidden">
             <LanguageSwitcher compact />
           </div>
+          <Link
+            href={`${lp()}#contact`}
+            className="hidden min-h-11 items-center justify-center rounded-full bg-[#0A3D2C] px-4 text-sm font-bold text-white transition hover:bg-[#0f5a40] md:inline-flex"
+          >
+            {t.cta.floatingFree}
+          </Link>
           <button
             type="button"
             aria-label={t.openMenu}
             aria-expanded={openMobile}
             onClick={() => setOpenMobile((v) => !v)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(10,61,44,0.12)] bg-[#F4F6F5] text-[#0A3D2C] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(10,61,44,0.12)] bg-[#F4F6F5] text-[#0A3D2C] lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
               {openMobile ? (
@@ -202,13 +208,13 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      <div className={`md:hidden ${openMobile ? "block" : "hidden"} border-t border-[rgba(10,61,44,0.08)] bg-white`}>
-        <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6">
+      <div className={`lg:hidden ${openMobile ? "block" : "hidden"} border-t border-[rgba(10,61,44,0.08)] bg-white`}>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-28 pt-4 sm:px-6 md:pb-6">
           <button
             type="button"
             onClick={() => setOpenMobileAbout((v) => !v)}
             aria-expanded={openMobileAbout}
-            className="flex w-full items-center justify-between rounded-xl bg-[#F4F6F5] px-4 py-3 text-left text-sm font-semibold text-[#0A3D2C]"
+            className="flex min-h-11 w-full items-center justify-between rounded-xl bg-[#F4F6F5] px-4 py-3 text-left text-sm font-semibold text-[#0A3D2C]"
           >
             {isJapanese ? "Para Sonhoについて" : t.aboutParaSonho}
             <svg
@@ -235,7 +241,7 @@ export default function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpenMobile(false)}
-                    className="block px-4 py-3 text-sm transition hover:bg-[#F4F6F5] hover:text-[#D4A017]"
+                    className="flex min-h-11 items-center px-4 text-sm transition hover:bg-[#F4F6F5] hover:text-[#7A5A10]"
                   >
                     {item.label}
                   </Link>
@@ -252,7 +258,7 @@ export default function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpenMobile(false)}
-                    className="block rounded-lg px-3 py-3 text-[#0A3D2C]/85 transition hover:bg-[#F4F6F5] hover:text-[#D4A017]"
+                    className="flex min-h-11 items-center rounded-lg px-3 text-base text-[#0A3D2C] transition hover:bg-[#F4F6F5] hover:text-[#7A5A10]"
                   >
                     {item.label}
                   </Link>
@@ -268,7 +274,7 @@ export default function SiteHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpenMobile(false)}
-                className="flex items-center justify-center gap-2 rounded-full border border-[rgba(10,61,44,0.12)] px-3 py-3 text-sm font-semibold text-[#0A3D2C]/85 transition hover:border-[#D4A017]/50 hover:text-[#D4A017]"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-[rgba(10,61,44,0.12)] px-3 text-sm font-semibold text-[#0A3D2C] transition hover:border-[#D4A017]/50 hover:text-[#7A5A10]"
               >
                 {icon}
                 {label}
