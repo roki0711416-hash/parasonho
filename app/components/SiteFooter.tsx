@@ -34,7 +34,7 @@ export default function SiteFooter(_props: SiteFooterProps = {}) {
     ...(CLUBS_PUBLISHED ? [{ href: lp("/clubs"), label: t.nav.clubs }] : []),
     { href: lp("/about/support"), label: t.nav.support },
     { href: `${lp()}#faq`, label: t.nav.faq },
-    { href: `${lp()}#contact`, label: locale === "ja" ? "お問い合わせ" : t.cta.formInquiry },
+    { href: `${lp()}#contact`, label: t.nav.contact },
   ];
 
   return (
@@ -44,6 +44,13 @@ export default function SiteFooter(_props: SiteFooterProps = {}) {
           <div>
             <p className="text-lg font-black tracking-tight text-[#0A3D2C]">{t.brand}</p>
             <p className="ps-lead mt-3 max-w-sm text-sm">{t.footer.description}</p>
+            <p className="mt-4 text-sm leading-6 text-[#111111]/70">
+              {t.operator.operatorLabel}: {t.operator.operatorValue}
+              <br />
+              {t.operator.representativeLabel}: {t.operator.representativeValue}
+              <br />
+              {t.operator.locationLabel}: {t.operator.locationValue}
+            </p>
             <div className="mt-6 flex items-center gap-3">
               {[
                 { href: INSTAGRAM_URL, label: "Instagram", icon: <Camera className="h-5 w-5" /> },
@@ -111,7 +118,7 @@ export default function SiteFooter(_props: SiteFooterProps = {}) {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[rgba(10,61,44,0.08)] pt-8 sm:flex-row">
           <p className="text-[10px] font-semibold tracking-[0.25em] text-[#111111]/35">{t.globalTagline}</p>
           <p className="text-xs text-[#111111]/50" suppressHydrationWarning>
-            © {new Date().getFullYear()} {t.brand}
+            © {new Date().getFullYear()} {t.operator.copyright}
           </p>
         </div>
       </div>

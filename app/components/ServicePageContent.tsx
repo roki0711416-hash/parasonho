@@ -4,6 +4,7 @@ import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import ConsultCtaButtons from "./ConsultCtaButtons";
+import PricingNote from "./PricingNote";
 import PagePhotoSection from "./PagePhotoSection";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
@@ -92,6 +93,12 @@ export default function ServicePageContent() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section id="pricing" className="ps-section ps-bg-subtle scroll-mt-24">
+          <div className="ps-container">
+            <PricingNote />
           </div>
         </section>
 

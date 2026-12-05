@@ -1,7 +1,6 @@
 import { locales } from "../lib/i18n/config";
 import { localePath } from "../lib/i18n/locale-path";
-
-const SITE_URL = "https://parasonho.com";
+import { SITE_URL } from "../lib/site";
 
 const routes: Array<{ path: string; priority: string; changeFrequency: string }> = [
   { path: "", priority: "1.0", changeFrequency: "weekly" },

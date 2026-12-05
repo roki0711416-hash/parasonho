@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Saira_Condensed } from "next/font/google";
+import { OG_IMAGE, SITE_URL } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,7 +21,7 @@ const sairaCondensed = Saira_Condensed({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://parasonho.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Para Sonho｜ブラジルサッカー留学・海外サッカー挑戦サポート",
     template: "%s｜Para Sonho / パラソーニョ",
@@ -37,26 +38,26 @@ export const metadata: Metadata = {
     "ブラジル留学",
     "サッカー海外挑戦",
   ],
-  authors: [{ name: "株式会社セグランサ" }],
-  creator: "株式会社セグランサ",
+  authors: [{ name: "松永 ケビン" }],
+  creator: "松永 ケビン",
   publisher: "Para Sonho / パラソーニョ",
   alternates: {
-    canonical: "/",
+    canonical: "/ja",
   },
   openGraph: {
     type: "website",
     locale: "ja_JP",
-    url: "https://parasonho.com",
+    url: SITE_URL,
     siteName: "Para Sonho / パラソーニョ",
     title: "Para Sonho｜ブラジルサッカー留学・海外サッカー挑戦サポート",
     description:
       "Para Sonho（パラソーニョ）は、本場ブラジルでサッカー留学に挑戦する選手をサポートします。",
     images: [
       {
-        url: "/parasonho-logo.png",
-        width: 1200,
-        height: 480,
-        alt: "Para Sonho / パラソーニョ",
+        url: OG_IMAGE.url,
+        width: OG_IMAGE.width,
+        height: OG_IMAGE.height,
+        alt: OG_IMAGE.alt,
       },
     ],
   },
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
       "本場ブラジルでのサッカー留学・海外サッカー挑戦をサポート。現地クラブ練習・生活・通訳・チーム遠征まで対応。",
     site: "@Para_Sonho",
     creator: "@Para_Sonho",
-    images: ["/parasonho-logo.png"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,

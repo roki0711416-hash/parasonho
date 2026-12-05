@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { GFORM_URL } from "../../lib/contact";
 
 const SLIDES = [
   {
@@ -30,6 +29,8 @@ const SLIDES = [
 
 type HomeHeroProps = {
   programsHref: string;
+  inquiryHref: string;
+  inquiryLabel: string;
   title1: ReactNode;
   title2: string;
   lead: string;
@@ -38,6 +39,8 @@ type HomeHeroProps = {
 
 export default function HomeHero({
   programsHref,
+  inquiryHref,
+  inquiryLabel,
   title1,
   title2,
   lead,
@@ -100,14 +103,12 @@ export default function HomeHero({
           >
             {programsLabel}
           </Link>
-          <a
-            href={GFORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={inquiryHref}
             className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/18 sm:text-base"
           >
-            お問い合わせフォーム
-          </a>
+            {inquiryLabel}
+          </Link>
         </div>
 
         <div className="mt-10 flex gap-2" aria-label="ヒーロー画像のページ">

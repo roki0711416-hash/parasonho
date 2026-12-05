@@ -1,7 +1,8 @@
 "use client";
 
-import { GFORM_URL } from "../lib/contact";
+import Link from "next/link";
 import { useI18n } from "../lib/i18n/I18nProvider";
+import { localePath } from "../lib/i18n/locale-path";
 
 type ConsultCtaVariant = "onDark" | "onLight";
 type ConsultCtaSize = "default" | "compact";
@@ -13,7 +14,7 @@ interface ConsultCtaButtonsProps {
   className?: string;
   align?: "start" | "center";
   stacked?: boolean;
-  /** @deprecated LINE導線は右下フローティングに統一。互換のため残す */
+  /** 相談セクションへのボタン文言。未指定時は formLabel、それもなければ辞書の相談CTA。 */
   lineLabel?: string;
   /** @deprecated */
   showLineId?: boolean;
@@ -48,10 +49,12 @@ export default function ConsultCtaButtons({
   className = "",
   align = "start",
   stacked = false,
+  lineLabel,
 }: ConsultCtaButtonsProps) {
-  const { dict } = useI18n();
+  const { locale, dict } = useI18n();
   const cta = dict.common.cta;
-  const resolvedFormLabel = formLabel ?? cta.formInquiry;
+  const resolvedFormLabel = formLabel ?? lineLabel ?? cta.formInquiry;
+  const href = `${localePath(locale, "")}#contact`;
 
   const v = variantStyles[variant];
   const s = sizeStyles[size];
@@ -64,14 +67,9 @@ export default function ConsultCtaButtons({
   return (
     <div className={className}>
       <div className={`${layoutClass} ${alignClass}`}>
-        <a
-          href={GFORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${v.form} inline-flex items-center justify-center ${s.btn}`}
-        >
+        <Link href={href} className={`${v.form} inline-flex items-center justify-center ${s.btn}`}>
           {resolvedFormLabel}
-        </a>
+        </Link>
       </div>
     </div>
   );
