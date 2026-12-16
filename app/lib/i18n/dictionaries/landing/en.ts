@@ -2,10 +2,10 @@ import type { LandingCopy } from "./ja";
 
 const landing: LandingCopy = {
   hero: {
-    eyebrow: "BRAZIL FOOTBALL",
-    titleLines: ["In Brazil,", "a real challenge."],
-    subtitle: "From a stay that grows you as a person, to a challenge aimed at going pro.",
-    lead: "Experiences you can only gain in Brazil will change your life and your football.",
+    eyebrow: "Football in Brazil",
+    titleLines: ["A local contact for players", "continuing football in Brazil."],
+    subtitle: "For players, and for the families sending them.",
+    lead: "Club training, help settling in, and Japanese–Portuguese interpreting. Para Sonho is a sole proprietorship in Iwata, Shizuoka. Kevin Matsunaga is the representative.",
     secondaryCta: "Short consultation form",
     imageAlt: "Players and partner-club staff standing together on a pitch in Brazil",
   },

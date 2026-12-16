@@ -19,16 +19,16 @@ export default function ServicePageContent() {
       <SiteHeader />
 
       <main>
-        <PagePhotoSection variant="hero" className="py-24 md:py-40">
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center sm:px-6">
+        <PagePhotoSection variant="hero" priority>
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{s.heroEyebrow}</p>
-            <h1 className="ps-heading mt-4 text-3xl sm:text-5xl md:text-6xl">
+            <h1 className="ps-heading mt-3">
               {s.heroTitle1}
               <br />
-              <span className="text-[#F5B041]">{s.heroTitle2}</span>
+              {s.heroTitle2}
             </h1>
-            <p className="ps-lead mx-auto mt-8 max-w-3xl text-sm sm:text-base md:text-lg">{s.heroLead}</p>
-            <ConsultCtaButtons variant="onDark" align="center" className="mx-auto mt-12 max-w-sm sm:max-w-none" />
+            <p className="ps-lead mt-4">{s.heroLead}</p>
+            <ConsultCtaButtons className="mt-6" />
           </div>
         </PagePhotoSection>
 
@@ -41,14 +41,9 @@ export default function ServicePageContent() {
               <article key={service.title} className="ps-card border-l-4 border-[#F5B041] p-6">
                 <h3 className="text-lg font-bold text-[#14213D]">{service.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-[#111111]/65">{service.description}</p>
-                <ul className="mt-4 space-y-2 border-t border-[rgba(20,33,61,0.08)] pt-4 text-sm">
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-base">
                   {service.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-[#111111]/85">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-xs font-bold text-white">
-                        ✓
-                      </span>
-                      {point}
-                    </li>
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
               </article>
@@ -61,17 +56,17 @@ export default function ServicePageContent() {
             <p className="ps-eyebrow">{s.flowEyebrow}</p>
             <h2 className="ps-heading mt-4">{s.flowTitle}</h2>
             <p className="ps-lead mt-4 max-w-2xl text-sm sm:text-base">{s.flowLead}</p>
-            <div className="mt-12 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+            <ol className="mt-8 max-w-2xl border-t border-[#d9d1c3]">
               {s.steps.map((step) => (
-                <div key={step.number} className="flex flex-col items-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#F5B041] bg-white font-extrabold text-[#14213D]">
-                    {step.number}
+                <li key={step.number} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-[#d9d1c3] py-4">
+                  <span className="text-xl text-[#1b3d2f]">{step.number}</span>
+                  <div>
+                    <h3 className="text-lg">{step.title}</h3>
+                    <p>{step.description}</p>
                   </div>
-                  <h4 className="mt-4 text-center text-sm font-bold text-[#14213D]">{step.title}</h4>
-                  <p className="mt-2 text-center text-xs leading-6 text-[#111111]/55">{step.description}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -80,17 +75,9 @@ export default function ServicePageContent() {
             <p className="ps-eyebrow">{s.parentsEyebrow}</p>
             <h2 className="ps-heading mt-4 text-2xl">{s.parentsTitle}</h2>
             <p className="ps-lead mt-4 text-sm sm:text-base">{s.parentsLead}</p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-4 list-disc space-y-1 pl-5">
               {s.parentSupports.map((support) => (
-                <li
-                  key={support}
-                  className="flex items-center gap-3 rounded-xl border border-[rgba(20,33,61,0.08)] bg-[#F8F9FB] px-4 py-3 text-sm font-semibold text-[#14213D]"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-xs font-extrabold text-white">
-                    ✓
-                  </span>
-                  {support}
-                </li>
+                <li key={support}>{support}</li>
               ))}
             </ul>
           </div>

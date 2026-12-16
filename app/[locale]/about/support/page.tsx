@@ -36,16 +36,16 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <h1 className="ps-heading text-2xl sm:text-3xl">サポート内容</h1>
-      <p className="ps-lead mt-3 text-sm sm:text-base">
-        渡航前から帰国後まで、選手とご家族に伴走する体制を整えています。
+      <h1 className="ps-heading">サポート内容</h1>
+      <p className="ps-lead mt-3">
+        渡航の前から、現地にいるあいだ、帰国したあとまで。選手とご家族の連絡先になります。
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {items.map((i) => (
           <div key={i.t} className="ps-card p-5">
             <p className="font-bold text-[#14213D]">{i.t}</p>
-            <p className="mt-2 text-sm text-[#111111]/65">{i.d}</p>
+            <p className="mt-2">{i.d}</p>
           </div>
         ))}
       </div>

@@ -42,6 +42,8 @@ const zh = {
       brazilStudyFree: "免费咨询巴西留学",
       floatingFree: "免费咨询",
       lineId: "LINE ID：@593loohp",
+      materials: "查看资料（PDF）",
+      materialsShort: "资料",
     },
     operator: {
       operatorLabel: "运营",

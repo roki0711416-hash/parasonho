@@ -24,10 +24,10 @@ export default function ClubsPageContent() {
 
       <main>
         <PagePhotoSection variant="hero" priority className="py-20 md:py-28">
-          <div className="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{t.heroEyebrow}</p>
             <h1 className="ps-heading mt-6 text-3xl sm:text-5xl">{t.heroTitle}</h1>
-            <p className="ps-lead mx-auto mt-5 max-w-2xl text-sm sm:text-base">{t.heroLead}</p>
+            <p className="ps-lead mt-4">{t.heroLead}</p>
           </div>
         </PagePhotoSection>
 

@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import Reveal from "./Reveal";
 import HomeHero from "./home/HomeHero";
 import PartnerServices from "./PartnerServices";
 import ConsultationSection from "./ConsultationSection";
 import PricingNote from "./PricingNote";
 import { LINE_URL } from "../lib/contact";
 import { homeMedia } from "../lib/home-media";
+import { GUIDE_PDF_PATH } from "../lib/site";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
 
@@ -20,12 +20,10 @@ function mediaById<T extends Record<string, { src: string; className: string }>>
 
 function SectionIntro({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return (
-    <div className="max-w-2xl">
-      <p className="text-xs font-bold tracking-[0.22em] text-[#7A5A10]">{eyebrow}</p>
-      <h2 className="mt-2 text-[clamp(1.7rem,4.4vw,2.55rem)] font-extrabold leading-[1.15] tracking-tight text-[#0A3D2C]">
-        {title}
-      </h2>
-      {lead ? <p className="mt-3 text-base leading-7 text-[#1C2B24]">{lead}</p> : null}
+    <div className="max-w-[40rem]">
+      <p className="text-sm text-[#5c564c]">{eyebrow}</p>
+      <h2 className="mt-2 text-[clamp(1.65rem,3.4vw,2.4rem)]">{title}</h2>
+      {lead ? <p className="mt-3">{lead}</p> : null}
     </div>
   );
 }
@@ -35,6 +33,16 @@ export default function HomePage() {
   const lp = (path = "") => localePath(locale, path);
   const landing = dict.home.landing;
   const contactHref = `${lp()}#contact`;
+  const isJapanese = locale === "ja";
+
+  const jumps = [
+    { href: "#about", label: isJapanese ? "サービス" : dict.common.nav.service },
+    { href: "#support-flow", label: isJapanese ? "流れ" : dict.common.nav.plans },
+    { href: "#staff-home", label: isJapanese ? "スタッフ" : dict.common.nav.staff },
+    { href: "#pricing", label: isJapanese ? "費用" : "Fees" },
+    { href: "#faq", label: isJapanese ? "質問" : dict.common.nav.faq },
+    { href: GUIDE_PDF_PATH, label: dict.common.cta.materialsShort },
+  ];
 
   return (
     <div className="ps-page min-h-screen">
@@ -46,213 +54,177 @@ export default function HomePage() {
           lineUrl={LINE_URL}
           lineLabel={dict.common.cta.lineFree}
           formHref={contactHref}
+          guideHref={GUIDE_PDF_PATH}
+          guideLabel={dict.common.cta.materials}
         />
 
-        <section id="worries" className="scroll-mt-24 bg-white py-10 sm:py-14 lg:py-16">
-          <div className="ps-container">
-            <Reveal>
-              <SectionIntro eyebrow={landing.worries.eyebrow} title={landing.worries.title} lead={landing.worries.lead} />
-            </Reveal>
-            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {landing.worries.items.map((item, index) => (
-                <Reveal key={item.q} delay={index * 40}>
-                  <article className="h-full rounded-2xl border border-[rgba(10,61,44,0.1)] bg-[#F4F6F5] p-4">
-                    <h3 className="text-base font-extrabold leading-snug text-[#0A3D2C]">{item.q}</h3>
-                    <p className="mt-2 text-base leading-6 text-[#1C2B24]">{item.a}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal>
-              <Link
-                href={contactHref}
-                className="mt-6 inline-flex min-h-11 items-center text-base font-bold text-[#0A3D2C] underline-offset-4 hover:text-[#7A5A10] hover:underline"
-              >
-                {dict.common.cta.formInquiry}
-              </Link>
-            </Reveal>
-          </div>
-        </section>
+        <nav aria-label={isJapanese ? "このページの案内" : dict.common.contents} className="border-y border-[#d9d1c3] bg-[#fbf8f2]">
+          <ul className="ps-container flex gap-x-5 gap-y-1 overflow-x-auto py-3 text-base">
+            {jumps.map((item) => (
+              <li key={item.href} className="shrink-0">
+                {item.href.startsWith("#") ? (
+                  <a href={item.href} className="inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
+                    {item.label}
+                  </a>
+                ) : (
+                  <a href={item.href} className="inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <section id="about" className="scroll-mt-24 bg-[#F4F6F5] py-10 sm:py-14 lg:py-16">
-          <div className="ps-container grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
-            <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-[0_18px_40px_-28px_rgba(10,61,44,0.7)] lg:aspect-[5/4]">
-                <Image
-                  src={homeMedia.about.src}
-                  alt={landing.about.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className={`object-cover ${homeMedia.about.className}`}
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={60}>
+        <section id="about" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
+          <div className="ps-container grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#1b3d2f]">
+              <Image
+                src={homeMedia.about.src}
+                alt={landing.about.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className={`object-cover ${homeMedia.about.className}`}
+              />
+            </div>
+            <div>
               <SectionIntro eyebrow={landing.about.eyebrow} title={landing.about.title} lead={landing.about.lead} />
-              <div className="mt-6 space-y-5">
+              <div className="mt-6 max-w-[40rem] space-y-5 border-t border-[#d9d1c3] pt-5">
                 {landing.about.points.map((point) => (
-                  <div key={point.title} className="border-l-2 border-[#D4A017] pl-4">
-                    <h3 className="text-base font-extrabold text-[#0A3D2C]">{point.title}</h3>
-                    <p className="mt-1 text-base leading-7 text-[#1C2B24]">{point.body}</p>
+                  <div key={point.title}>
+                    <h3 className="text-xl">{point.title}</h3>
+                    <p className="mt-1">{point.body}</p>
                   </div>
                 ))}
               </div>
-            </Reveal>
+              <Link href={lp("/service")} className="mt-5 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
+                {dict.common.nav.service}
+              </Link>
+            </div>
           </div>
         </section>
 
-        <section id="strengths" className="scroll-mt-24 bg-white py-10 sm:py-14 lg:py-16">
+        <section id="worries" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
           <div className="ps-container">
-            <Reveal>
-              <SectionIntro
-                eyebrow={landing.strengths.eyebrow}
-                title={landing.strengths.title}
-                lead={landing.strengths.lead}
-              />
-            </Reveal>
-            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-              {landing.strengths.items.map((item, index) => {
+            <SectionIntro eyebrow={landing.worries.eyebrow} title={landing.worries.title} lead={landing.worries.lead} />
+            <dl className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
+              {landing.worries.items.map((item) => (
+                <div key={item.q} className="border-b border-[#d9d1c3] py-4">
+                  <dt className="text-lg">{item.q}</dt>
+                  <dd className="mt-1">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section id="strengths" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
+          <div className="ps-container">
+            <SectionIntro eyebrow={landing.strengths.eyebrow} title={landing.strengths.title} lead={landing.strengths.lead} />
+            <ul className="mt-6 divide-y divide-[#d9d1c3] border-y border-[#d9d1c3]">
+              {landing.strengths.items.map((item) => {
                 const photo = mediaById(homeMedia.strengths, item.id);
                 return (
-                  <Reveal key={item.id} delay={index * 40}>
-                    <article className="relative flex min-h-[188px] flex-col justify-end overflow-hidden rounded-2xl sm:min-h-[220px] lg:min-h-[280px]">
+                  <li key={item.id} className="grid grid-cols-[5.5rem_1fr] gap-4 py-4 sm:grid-cols-[8rem_1fr]">
+                    <div className="relative aspect-square overflow-hidden bg-[#1b3d2f]">
                       {photo ? (
                         <Image
                           src={photo.src}
                           alt={item.imageAlt}
                           fill
-                          sizes="(max-width: 1024px) 50vw, 25vw"
+                          sizes="128px"
                           className={`object-cover ${photo.className}`}
                         />
                       ) : null}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#061910]/92 via-[#061910]/55 to-[#061910]/15" />
-                      <div className="relative p-4 sm:p-5">
-                        <h3 className="text-base font-extrabold leading-snug text-white sm:text-lg">{item.title}</h3>
-                        <p className="mt-1.5 text-base leading-6 text-white/92">{item.body}</p>
-                      </div>
-                    </article>
-                  </Reveal>
+                    </div>
+                    <div className="max-w-[40rem]">
+                      <h3 className="text-xl">{item.title}</h3>
+                      <p className="mt-1">{item.body}</p>
+                    </div>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
         </section>
 
-        <section id="clubs-home" className="scroll-mt-24 bg-[#F4F6F5] py-10 sm:py-14 lg:py-16">
+        <section id="clubs-home" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
           <div className="ps-container">
-            <Reveal>
-              <SectionIntro eyebrow={landing.clubs.eyebrow} title={landing.clubs.title} lead={landing.clubs.lead} />
-            </Reveal>
-            <p className="mt-3 text-sm font-semibold text-[#1C2B24]/70 lg:hidden">{landing.clubs.scrollHint}</p>
-            <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:overflow-visible">
-              {landing.clubs.items.map((club, index) => {
+            <SectionIntro eyebrow={landing.clubs.eyebrow} title={landing.clubs.title} lead={landing.clubs.lead} />
+            <div className="mt-6 grid gap-8 lg:grid-cols-2">
+              {landing.clubs.items.map((club) => {
                 const photo = mediaById(homeMedia.clubs, club.slug);
                 return (
-                  <Reveal key={club.slug} delay={index * 50} className="w-[88%] shrink-0 snap-start lg:w-auto">
-                    <article className="overflow-hidden rounded-3xl border border-[rgba(10,61,44,0.08)] bg-white shadow-[0_16px_40px_-30px_rgba(10,61,44,0.65)]">
-                      <div className="relative aspect-[16/9]">
-                        {photo ? (
-                          <Image
-                            src={photo.src}
-                            alt={club.imageAlt}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                            className={`object-cover ${photo.className}`}
-                          />
-                        ) : null}
-                        <p className="absolute left-3 top-3 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-[#0A3D2C]">
-                          {landing.clubs.agesLabel} {club.ages}
-                        </p>
-                      </div>
-                      <div className="p-5 sm:p-6">
-                        <p className="text-xs font-bold tracking-[0.16em] text-[#7A5A10]">{club.region}</p>
-                        <h3 className="mt-1 text-xl font-extrabold text-[#0A3D2C] sm:text-2xl">{club.name}</h3>
-                        <dl className="mt-3 space-y-2 text-base leading-6 text-[#1C2B24]">
-                          <div>
-                            <dt className="font-bold text-[#0A3D2C]">{landing.clubs.facilitiesLabel}</dt>
-                            <dd>{club.facilities}</dd>
-                          </div>
-                          <div>
-                            <dt className="font-bold text-[#0A3D2C]">{landing.clubs.matchesLabel}</dt>
-                            <dd>{club.matches}</dd>
-                          </div>
-                          <div>
-                            <dt className="font-bold text-[#0A3D2C]">{landing.clubs.rainLabel}</dt>
-                            <dd>{club.rain}</dd>
-                          </div>
-                        </dl>
-                        <Link
-                          href={lp(`/clubs/${club.slug}`)}
-                          className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#0A3D2C] px-5 text-base font-bold text-white transition hover:bg-[#0f5a40]"
-                        >
-                          {landing.clubs.detail}
-                        </Link>
-                      </div>
-                    </article>
-                  </Reveal>
+                  <article key={club.slug} className="border border-[#d9d1c3] bg-[#f4f0e6]">
+                    <div className="relative aspect-[16/9]">
+                      {photo ? (
+                        <Image
+                          src={photo.src}
+                          alt={club.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className={`object-cover ${photo.className}`}
+                        />
+                      ) : null}
+                    </div>
+                    <div className="p-5">
+                      <p className="text-sm text-[#5c564c]">
+                        {club.region} / {landing.clubs.agesLabel} {club.ages}
+                      </p>
+                      <h3 className="mt-1 text-2xl">{club.name}</h3>
+                      <dl className="mt-3 space-y-2">
+                        <div>
+                          <dt className="font-bold">{landing.clubs.facilitiesLabel}</dt>
+                          <dd>{club.facilities}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-bold">{landing.clubs.matchesLabel}</dt>
+                          <dd>{club.matches}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-bold">{landing.clubs.rainLabel}</dt>
+                          <dd>{club.rain}</dd>
+                        </div>
+                      </dl>
+                      <Link href={lp(`/clubs/${club.slug}`)} className="ps-action ps-action-ink mt-5">
+                        {landing.clubs.detail}
+                      </Link>
+                    </div>
+                  </article>
                 );
               })}
             </div>
-            <Reveal>
-              <Link
-                href={lp("/clubs")}
-                className="mt-6 inline-flex min-h-11 items-center text-base font-bold text-[#0A3D2C] underline-offset-4 hover:text-[#7A5A10] hover:underline"
-              >
-                {landing.clubs.all}
-              </Link>
-            </Reveal>
+            <Link href={lp("/clubs")} className="mt-5 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
+              {landing.clubs.all}
+            </Link>
           </div>
         </section>
 
-        <section id="programs" className="scroll-mt-24 bg-white py-10 sm:py-14 lg:py-16">
+        <section id="programs" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
           <div id="plans" className="ps-container scroll-mt-24">
-            <Reveal>
-              <SectionIntro
-                eyebrow={landing.programs.eyebrow}
-                title={landing.programs.title}
-                lead={landing.programs.lead}
-              />
-            </Reveal>
-            <p className="mt-4 text-sm font-semibold text-[#1C2B24]/70 md:hidden">{landing.programs.scrollHint}</p>
-            <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible xl:grid-cols-4">
+            <SectionIntro eyebrow={landing.programs.eyebrow} title={landing.programs.title} lead={landing.programs.lead} />
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
               {landing.programs.items.map((program) => {
                 const photo = mediaById(homeMedia.programs, program.id);
                 return (
-                  <article
-                    key={program.id}
-                    className="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[rgba(10,61,44,0.08)] bg-white shadow-[0_16px_40px_-30px_rgba(10,61,44,0.65)] md:w-auto"
-                  >
-                    <div className="relative aspect-[16/9]">
+                  <article key={program.id} className="grid grid-cols-[7.5rem_1fr] gap-4 border-t border-[#d9d1c3] pt-4 sm:grid-cols-[10rem_1fr]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#1b3d2f]">
                       {photo ? (
                         <Image
                           src={photo.src}
                           alt={program.imageAlt}
                           fill
-                          sizes="(max-width: 768px) 84vw, (max-width: 1280px) 50vw, 25vw"
+                          sizes="160px"
                           className={`object-cover ${photo.className}`}
                         />
                       ) : null}
-                      <p className="absolute left-3 top-3 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-[#0A3D2C]">
-                        {program.period}
-                      </p>
                     </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-extrabold text-[#0A3D2C]">{program.title}</h3>
-                      <p className="mt-2 text-base leading-7 text-[#1C2B24]">{program.description}</p>
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {program.points.map((point) => (
-                          <li
-                            key={point}
-                            className="rounded-full bg-[#F4F6F5] px-3 py-1 text-sm font-semibold text-[#0A3D2C]"
-                          >
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                      <Link
-                        href={contactHref}
-                        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border border-[#0A3D2C] px-4 text-base font-bold text-[#0A3D2C] transition hover:bg-[#0A3D2C] hover:text-white"
-                      >
+                    <div>
+                      <p className="text-sm text-[#5c564c]">{program.period}</p>
+                      <h3 className="text-xl">{program.title}</h3>
+                      <p className="mt-1">{program.description}</p>
+                      <p className="mt-2 text-[#3d3832]">{program.points.join("、")}</p>
+                      <Link href={contactHref} className="mt-2 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
                         {landing.programs.cta}
                       </Link>
                     </div>
@@ -263,100 +235,79 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="pricing" className="scroll-mt-24 bg-[#F4F6F5] py-10 sm:py-14 lg:py-16">
+        <section id="pricing" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
           <div className="ps-container">
             <PricingNote />
           </div>
         </section>
 
-        <section id="support-flow" className="scroll-mt-24 bg-white py-10 sm:py-14 lg:py-16">
+        <section id="support-flow" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
           <div className="ps-container">
-            <Reveal>
-              <SectionIntro eyebrow={landing.flow.eyebrow} title={landing.flow.title} lead={landing.flow.lead} />
-            </Reveal>
-            <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <SectionIntro eyebrow={landing.flow.eyebrow} title={landing.flow.title} lead={landing.flow.lead} />
+            <ol className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
               {landing.flow.steps.map((step, index) => (
-                <li key={step.title}>
-                  <Reveal delay={index * 30}>
-                    <article className="flex h-full flex-col gap-2 rounded-2xl border border-[rgba(10,61,44,0.1)] bg-white p-4">
-                      <span className="font-saira text-2xl font-extrabold leading-none text-[#7A5A10]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3 className="text-base font-extrabold text-[#0A3D2C]">{step.title}</h3>
-                        <p className="mt-1 text-base leading-6 text-[#1C2B24]">{step.body}</p>
-                      </div>
-                    </article>
-                  </Reveal>
+                <li key={step.title} className="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-[#d9d1c3] py-4">
+                  <span className="text-xl text-[#1b3d2f]">{index + 1}</span>
+                  <div>
+                    <h3 className="text-xl">{step.title}</h3>
+                    <p className="mt-1">{step.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section id="staff-home" className="scroll-mt-24 bg-[#F4F6F5] py-10 sm:py-14 lg:py-16">
+        <section id="staff-home" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
           <div className="ps-container">
-            <Reveal>
-              <SectionIntro eyebrow={landing.staff.eyebrow} title={landing.staff.title} lead={landing.staff.lead} />
-            </Reveal>
-            <div className="mt-6 grid gap-3 lg:grid-cols-3">
+            <SectionIntro eyebrow={landing.staff.eyebrow} title={landing.staff.title} lead={landing.staff.lead} />
+            <ul className="mt-6 divide-y divide-[#d9d1c3] border-y border-[#d9d1c3]">
               {landing.staff.members.map((member) => {
                 const photo = mediaById(homeMedia.staff, member.id);
                 return (
-                  <article
-                    key={member.id}
-                    className="flex gap-4 rounded-2xl border border-[rgba(10,61,44,0.08)] bg-white p-3 sm:p-4"
-                  >
-                    <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-[#E7EEEA]">
+                  <li key={member.id} className="grid grid-cols-[5.5rem_1fr] gap-4 py-4 sm:grid-cols-[7rem_1fr]">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#e7e1d4]">
                       {photo ? (
                         <Image
                           src={photo.src}
                           alt={member.imageAlt}
                           fill
-                          sizes="96px"
+                          sizes="112px"
                           className={`object-cover ${photo.className}`}
                         />
                       ) : null}
                     </div>
-                    <div className="min-w-0 py-1">
-                      <p className="text-sm font-bold text-[#7A5A10]">{member.role}</p>
-                      <h3 className="mt-1 text-base font-extrabold leading-snug text-[#0A3D2C]">{member.name}</h3>
-                      <p className="mt-1 text-base leading-6 text-[#1C2B24]">{member.body}</p>
+                    <div className="max-w-[40rem] py-1">
+                      <p className="text-sm text-[#5c564c]">{member.role}</p>
+                      <h3 className="text-xl">{member.name}</h3>
+                      <p className="mt-1">{member.body}</p>
                     </div>
-                  </article>
+                  </li>
                 );
               })}
-            </div>
-            <Link
-              href={lp("/about/staff")}
-              className="mt-4 inline-flex min-h-11 items-center text-base font-bold text-[#0A3D2C] underline-offset-4 hover:text-[#7A5A10] hover:underline"
-            >
+            </ul>
+            <Link href={lp("/about/staff")} className="mt-4 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
               {landing.staff.moreTitle}
             </Link>
-            <p className="mt-1 text-base leading-6 text-[#1C2B24]">{landing.staff.moreBody}</p>
+            <p className="max-w-[40rem]">{landing.staff.moreBody}</p>
           </div>
         </section>
 
         <PartnerServices copy={dict.about.partners} locale={locale} variant="home" />
 
-        <section id="faq" className="scroll-mt-24 bg-white py-10 sm:py-14 lg:py-16">
-          <div className="ps-container max-w-3xl">
-            <Reveal>
-              <SectionIntro eyebrow={dict.home.faq.eyebrow} title={dict.home.faq.title} />
-            </Reveal>
-            <div className="mt-6 space-y-3">
+        <section id="faq" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
+          <div className="ps-container">
+            <SectionIntro eyebrow={dict.home.faq.eyebrow} title={dict.home.faq.title} />
+            <div className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
               {dict.home.faq.items.map((item) => (
-                <details
-                  key={item.q}
-                  className="group rounded-2xl border border-[rgba(10,61,44,0.1)] bg-[#F4F6F5] open:border-[#D4A017]/50 open:bg-white"
-                >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-base font-bold text-[#0A3D2C] sm:px-5">
-                    <h3 className="text-base font-bold leading-7">{item.q}</h3>
-                    <span className="text-2xl font-light leading-none text-[#7A5A10] transition group-open:rotate-45" aria-hidden="true">
+                <details key={item.q} className="group border-b border-[#d9d1c3]">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3">
+                    <h3 className="text-lg font-medium">{item.q}</h3>
+                    <span className="text-2xl leading-none text-[#1b3d2f] group-open:rotate-45" aria-hidden="true">
                       +
                     </span>
                   </summary>
-                  <p className="px-4 pb-4 text-base leading-7 text-[#1C2B24] sm:px-5">{item.a}</p>
+                  <p className="pb-4">{item.a}</p>
                 </details>
               ))}
             </div>

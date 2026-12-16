@@ -47,22 +47,22 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
 
       <main>
         <PagePhotoSection variant="hero" src={club.coverImage} alt={club.name} priority className="py-20 md:py-28">
-          <div className="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{t.detailEyebrow}</p>
-            <h1 className="ps-heading mt-6 text-3xl sm:text-5xl">{club.name}</h1>
-            <p className="mt-5 text-sm text-white/75 sm:text-base">
+            <h1 className="ps-heading mt-3">{club.name}</h1>
+            <p className="mt-4">
               {t.labels.location}：{club.location}
             </p>
-            <p className="mt-2 text-sm text-white/75 sm:text-base">
+            <p>
               {t.labels.ages}：{club.ages}
             </p>
             {club.instagram && (
-              <p className="mt-4">
+              <p className="mt-3">
                 <a
                   href={`https://www.instagram.com/${club.instagram}/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-white/80 transition hover:text-[#F5B041]"
+                  className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
                 >
                   <Camera className="h-4 w-4" />
                   @{club.instagram}

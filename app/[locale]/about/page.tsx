@@ -27,9 +27,9 @@ export default function AboutIndex() {
 
   return (
     <>
-      <h1 className="ps-heading text-2xl sm:text-3xl">Para Sonhoについて</h1>
-      <p className="ps-lead mt-3 text-sm sm:text-base">
-        Para Sonho（パラソーニョ）は、ブラジルでのサッカー留学を支援するサービスです。
+      <h1 className="ps-heading">Para Sonhoについて</h1>
+      <p className="ps-lead mt-3">
+        ブラジルの提携クラブでサッカーを続ける選手と、その家族のための窓口です。運営は静岡県磐田市の個人事業、代表は松永ケビンです。
       </p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -39,8 +39,8 @@ export default function AboutIndex() {
             href={s.href}
             className="ps-card block p-4 transition hover:border-[rgba(245,176,65,0.35)]"
           >
-            <p className="text-sm font-bold text-[#14213D]">{s.label}</p>
-            <p className="mt-1 text-xs text-[#111111]/50">{s.desc}</p>
+            <p className="text-lg">{s.label}</p>
+            <p className="mt-1 text-[#3d3832]">{s.desc}</p>
           </Link>
         ))}
       </div>

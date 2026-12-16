@@ -42,6 +42,8 @@ const es = {
       brazilStudyFree: "Consulta gratuita sobre intercambio en Brasil",
       floatingFree: "Consulta gratuita",
       lineId: "LINE ID：@593loohp",
+      materials: "Ver la guía (PDF)",
+      materialsShort: "Guía",
     },
     operator: {
       operatorLabel: "Operación",

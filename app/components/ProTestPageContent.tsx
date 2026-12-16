@@ -21,17 +21,12 @@ export default function ProTestPageContent() {
 
       <main>
         <PagePhotoSection variant="hero" className="py-20 md:py-32">
-          <div className="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{p.heroEyebrow}</p>
-            <h1 className="ps-heading mt-6 text-3xl sm:text-5xl">{p.heroTitle}</h1>
-            <p className="mt-4 text-lg font-bold text-[#F5B041] sm:text-xl">{p.heroSubtitle}</p>
-            <p className="ps-lead mx-auto mt-5 max-w-2xl text-sm sm:text-base">{p.heroLead}</p>
-            <ConsultCtaButtons
-              variant="onDark"
-              align="center"
-              lineLabel={p.heroCta}
-              className="mx-auto mt-9 max-w-sm sm:max-w-none"
-            />
+            <h1 className="ps-heading mt-3">{p.heroTitle}</h1>
+            <p className="mt-3 text-lg">{p.heroSubtitle}</p>
+            <p className="ps-lead mt-3">{p.heroLead}</p>
+            <ConsultCtaButtons lineLabel={p.heroCta} className="mt-6" />
           </div>
         </PagePhotoSection>
 

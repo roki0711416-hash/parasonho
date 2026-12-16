@@ -42,7 +42,7 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "min-h-12 w-full rounded-xl border border-[rgba(10,61,44,0.14)] bg-white px-4 py-3 text-base text-[#111111] placeholder:text-[#111111]/45 focus:border-[#0A3D2C] focus:outline-none focus:ring-2 focus:ring-[#0A3D2C]/20";
+    "min-h-12 w-full border border-[#d9d1c3] bg-white px-3 py-3 text-base text-[#1c1915] placeholder:text-[#5c564c] focus:border-[#1b3d2f] focus:outline-none";
   const labelClass = "mb-2 block text-sm font-semibold text-[#0A3D2C]";
   const requiredBadge = (
     <span className="ml-1 rounded bg-[#0A3D2C] px-1.5 py-0.5 align-middle text-[10px] font-bold text-white">
@@ -51,7 +51,7 @@ export default function ContactForm() {
   );
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-5 shadow-sm sm:p-8" noValidate>
+    <form onSubmit={handleSubmit} className="border border-[#d9d1c3] bg-[#fbf8f2] p-5 sm:p-8" noValidate>
       <h3 className="text-lg font-black text-[#0A3D2C]">{consult.formTitle}</h3>
       <div className="mt-5 grid gap-5">
         <div>

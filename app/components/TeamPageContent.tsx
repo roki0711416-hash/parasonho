@@ -19,17 +19,12 @@ export default function TeamPageContent() {
 
       <main>
         <PagePhotoSection variant="hero" className="py-20 md:py-32">
-          <div className="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{t.heroEyebrow}</p>
-            <h1 className="ps-heading mt-6 text-3xl sm:text-5xl">{t.heroTitle}</h1>
-            <p className="mt-4 text-lg font-bold text-[#F5B041] sm:text-xl">{t.heroSubtitle}</p>
-            <p className="ps-lead mx-auto mt-5 max-w-2xl text-sm sm:text-base">{t.heroLead}</p>
-            <ConsultCtaButtons
-              variant="onDark"
-              align="center"
-              lineLabel={t.heroCta}
-              className="mx-auto mt-9 max-w-sm sm:max-w-none"
-            />
+            <h1 className="ps-heading mt-3">{t.heroTitle}</h1>
+            <p className="mt-3 text-lg">{t.heroSubtitle}</p>
+            <p className="ps-lead mt-3">{t.heroLead}</p>
+            <ConsultCtaButtons lineLabel={t.heroCta} className="mt-6" />
           </div>
         </PagePhotoSection>
 
