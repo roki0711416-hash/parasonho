@@ -5,6 +5,10 @@ import { SITE_URL } from "../lib/site";
 const routes: Array<{ path: string; priority: string; changeFrequency: string }> = [
   { path: "", priority: "1.0", changeFrequency: "weekly" },
   { path: "/service", priority: "0.9", changeFrequency: "monthly" },
+  { path: "/flow", priority: "0.8", changeFrequency: "monthly" },
+  { path: "/pricing", priority: "0.8", changeFrequency: "monthly" },
+  { path: "/faq", priority: "0.8", changeFrequency: "monthly" },
+  { path: "/contact", priority: "0.8", changeFrequency: "monthly" },
   { path: "/clubs", priority: "0.9", changeFrequency: "monthly" },
   { path: "/clubs/apafut", priority: "0.8", changeFrequency: "monthly" },
   { path: "/clubs/academia-paulo-miranda", priority: "0.8", changeFrequency: "monthly" },

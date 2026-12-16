@@ -72,18 +72,15 @@ export default function TeamPageContent() {
           </div>
         </section>
 
-        <PagePhotoSection variant="cta" className="py-24">
-          <div className="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-            <h2 className="ps-heading text-2xl sm:text-3xl">{t.ctaTitle}</h2>
-            <p className="ps-lead mx-auto mt-4 max-w-xl text-sm sm:text-base">{t.ctaLead}</p>
-            <ConsultCtaButtons variant="onDark" align="center" showLineId className="mx-auto mt-10 max-w-sm sm:max-w-none" />
-            <p className="mt-6">
-              <Link href={localePath(locale, "")} className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]">
-                {c.backToTop}
-              </Link>
-            </p>
-          </div>
-        </PagePhotoSection>
+        <section className="ps-container py-10">
+          <h2 className="text-2xl">{t.ctaTitle}</h2>
+          <p className="mt-3 max-w-[36rem]">{t.ctaLead}</p>
+          <p className="mt-4">
+            <Link href={localePath(locale, "/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+              {c.nav.contact}
+            </Link>
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

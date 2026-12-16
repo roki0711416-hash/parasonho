@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { isLocale } from "../../lib/i18n/config";
+import { getDictionary } from "../../lib/i18n/get-dictionary";
+import { localePath } from "../../lib/i18n/locale-path";
 import { pageMetadata } from "../../lib/i18n/metadata";
 import type { Metadata } from "next";
 
@@ -18,32 +21,32 @@ export async function generateMetadata({
   );
 }
 
-export default function AboutIndex() {
+export default async function AboutIndex({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = await getDictionary(locale);
   const sections = [
-    { href: "/about/company", label: "会社概要", desc: "事業者情報と所在地。" },
-    { href: "/about/support", label: "サポート内容", desc: "渡航前から現地までの伴走体制。" },
-    { href: "/about/staff", label: "スタッフ紹介", desc: "日本・現地のチーム紹介。" },
+    { href: localePath(locale, "/about/company"), label: dict.common.nav.company },
+    { href: localePath(locale, "/about/staff"), label: dict.common.nav.staff },
+    { href: localePath(locale, "/about/support"), label: dict.common.nav.support },
+    { href: localePath(locale, "/service"), label: dict.common.nav.service },
   ];
 
   return (
     <>
-      <h1 className="ps-heading">Para Sonhoについて</h1>
-      <p className="ps-lead mt-3">
+      <h1 className="text-[clamp(1.85rem,4vw,2.6rem)]">Para Sonho</h1>
+      <p className="mt-4">
         ブラジルの提携クラブでサッカーを続ける選手と、その家族のための窓口です。運営は静岡県磐田市の個人事業、代表は松永ケビンです。
       </p>
-
-      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-8 border-t border-[#d9d1c3]">
         {sections.map((s) => (
-          <Link
-            key={s.href}
-            href={s.href}
-            className="ps-card block p-4 transition hover:border-[rgba(245,176,65,0.35)]"
-          >
-            <p className="text-lg">{s.label}</p>
-            <p className="mt-1 text-[#3d3832]">{s.desc}</p>
-          </Link>
+          <li key={s.href} className="border-b border-[#d9d1c3]">
+            <Link href={s.href} className="flex min-h-14 items-center text-lg">
+              {s.label}
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   );
 }

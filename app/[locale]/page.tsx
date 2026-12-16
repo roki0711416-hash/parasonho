@@ -5,8 +5,6 @@ import { isLocale } from "../lib/i18n/config";
 import { localePath } from "../lib/i18n/locale-path";
 import { CONTACT_EMAIL, SITE_URL } from "../lib/site";
 import type { Metadata } from "next";
-import type { FaqItem } from "../lib/i18n/dictionaries/types";
-
 const INSTAGRAM_URL = "https://www.instagram.com/para_sonho/";
 const X_URL = "https://x.com/Para_Sonho";
 const TIKTOK_URL = "https://www.tiktok.com/@para.sonho";
@@ -26,7 +24,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(localeParam)) return null;
 
   const dict = await getDictionary(localeParam);
-  const faqs: FaqItem[] = dict.home.faq.items;
 
   const jsonLd = [
     {
@@ -56,24 +53,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       url: `${SITE_URL}${localePath(localeParam, "")}`,
       inLanguage: localeParam,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
   ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HomePage />
     </>
   );

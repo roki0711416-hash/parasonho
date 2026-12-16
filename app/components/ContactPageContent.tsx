@@ -1,0 +1,47 @@
+"use client";
+
+import ContactForm from "./ContactForm";
+import PageShell from "./PageShell";
+import { GFORM_URL, LINE_URL } from "../lib/contact";
+import { LINE_QR_PATH } from "../lib/site";
+import { useI18n } from "../lib/i18n/I18nProvider";
+
+export default function ContactPageContent() {
+  const { locale, dict } = useI18n();
+  const consult = dict.common.consult;
+
+  return (
+    <PageShell title={consult.title} lead={consult.lead} wide>
+      <div className="grid gap-10 lg:grid-cols-[11rem_minmax(0,1fr)]">
+        <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={LINE_QR_PATH}
+            alt={locale === "ja" ? "公式LINEのQRコード" : "Official LINE QR code"}
+            width={160}
+            height={160}
+            className="h-40 w-40 border border-[#d9d1c3] bg-white p-1"
+          />
+          <p className="mt-3">
+            <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-[#c8962e] underline-offset-4">
+              {consult.lineButton}
+            </a>
+          </p>
+          <p className="mt-1 text-sm text-[#5c564c]">{dict.common.cta.lineId}</p>
+        </div>
+        <div>
+          <ContactForm />
+          <div className="mt-8 border-t border-[#d9d1c3] pt-6">
+            <h2 className="text-xl">{consult.applyTitle}</h2>
+            <p className="mt-2 max-w-[36rem]">{consult.applyLead}</p>
+            <p className="mt-3">
+              <a href={GFORM_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-[#c8962e] underline-offset-4">
+                {consult.applyButton}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </PageShell>
+  );
+}

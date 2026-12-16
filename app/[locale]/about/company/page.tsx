@@ -35,16 +35,16 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <h1 className="ps-heading text-2xl sm:text-3xl">{company.title}</h1>
-      <p className="ps-lead mt-3 text-sm sm:text-base">{company.lead}</p>
+      <h1 className="text-[clamp(1.85rem,4vw,2.6rem)]">{company.title}</h1>
+      <p className="mt-4">{company.lead}</p>
 
-      <dl className="mt-6 divide-y divide-[rgba(20,33,61,0.08)] border-y border-[rgba(20,33,61,0.08)] text-sm">
+      <dl className="mt-8 border-t border-[#d9d1c3]">
         {rows.map(([label, value, kind]) => (
-          <div key={label} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[160px_1fr]">
-            <dt className="font-semibold text-[#14213D]">{label}</dt>
-            <dd className="text-[#111111]/80">
+          <div key={label} className="grid grid-cols-1 gap-1 border-b border-[#d9d1c3] py-4 sm:grid-cols-[9rem_1fr]">
+            <dt className="text-[#5c564c]">{label}</dt>
+            <dd>
               {kind === "email" ? (
-                <a href={`mailto:${value}`} className="underline-offset-4 hover:text-[#0A3D2C] hover:underline">
+                <a href={`mailto:${value}`} className="underline decoration-[#c8962e] underline-offset-4">
                   {value}
                 </a>
               ) : (

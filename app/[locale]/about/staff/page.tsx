@@ -110,82 +110,52 @@ export default function StaffPage() {
         代表は松永ケビンです。清水裕基は留学コーディネーター / サッカーサポート、ウェリントン・モンテイロはスペシャルアドバイザーです。
       </p>
 
-      <div className="mt-8 grid items-start gap-8 sm:grid-cols-2">
+      <div className="mt-8 border-t border-[#d9d1c3]">
         {staff.map((s) => (
-          <article key={s.name} className="ps-card flex h-full flex-col overflow-hidden p-0">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F8F9FB]">
+          <article key={s.name} className="grid gap-4 border-b border-[#d9d1c3] py-8 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+            <div className="relative h-28 w-28 overflow-hidden bg-[#e7e1d4]">
               {s.image ? (
                 <Image
                   src={s.image}
                   alt={s.imageAlt ?? `${s.name}（${s.furigana}）`}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="112px"
                   className={s.imageClassName ?? "object-cover object-center"}
                 />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-3xl font-extrabold text-[#14213D]/20">
-                  {s.name.charAt(0)}
-                </div>
-              )}
+              ) : null}
             </div>
-
-            <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-              <div>
-                {!s.nameEn && (
-                  <p className="text-sm text-[#5c564c]">
-                    {s.furigana}
-                  </p>
-                )}
-                <h2 className={`text-2xl ${s.nameEn ? "" : "mt-1"}`}>
-                  {s.name}
-                </h2>
-                {s.nameEn && (
-                  <p className="mt-1 text-sm font-semibold tracking-wide text-[#111111]/50">{s.nameEn}</p>
-                )}
-                <p className="mt-2 text-base text-[#5c564c]">{s.role}</p>
-                {s.roleEn && (
-                  <p className="mt-0.5 text-xs font-medium text-[#F5B041]/80">{s.roleEn}</p>
-                )}
-              </div>
-
-              {(s.badge || typeof s.yearsPlayed === "number") && (
-                <p className="text-sm text-[#5c564c]">
-                  {s.badge ?? `${s.yearsLabel ?? "サッカー歴"} ${s.yearsPlayed}年`}
-                </p>
-              )}
-
-              {s.career && s.career.length > 0 && (
-                <div>
-                  <p className="text-sm text-[#5c564c]">経歴</p>
-                  <ul className="mt-1 list-disc pl-5">
-                    {s.career.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
+            <div>
+              <p className="text-sm text-[#5c564c]">{s.furigana}</p>
+              <h2 className="mt-1 text-2xl">{s.name}</h2>
+              {s.nameEn ? <p className="text-sm text-[#5c564c]">{s.nameEn}</p> : null}
+              <p className="mt-1">{s.role}</p>
+              {s.roleEn ? <p className="text-sm text-[#5c564c]">{s.roleEn}</p> : null}
+              {s.badge || typeof s.yearsPlayed === "number" ? (
+                <p className="mt-3 text-[#5c564c]">{s.badge ?? `${s.yearsLabel ?? "サッカー歴"} ${s.yearsPlayed}年`}</p>
+              ) : null}
+              {s.career && s.career.length > 0 ? <p className="mt-2">{s.career.join("、")}</p> : null}
               {s.bioParagraphs && s.bioParagraphs.length > 0 ? (
-                <div className="mt-2 space-y-3">
-                  {s.bioParagraphs.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
+                <div className="mt-3 space-y-3">
+                  {s.bioParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-              ) : (
-                s.bio && <p className="mt-1">{s.bio}</p>
-              )}
-
+              ) : s.bio ? (
+                <p className="mt-3">{s.bio}</p>
+              ) : null}
               {s.external ? (
-                <a
-                  href={s.external.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#0A3D2C] underline-offset-4 hover:text-[#7A5A10] hover:underline"
-                >
-                  {s.external.label}
-                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="sr-only">（新しいタブで開きます）</span>
-                </a>
+                <p className="mt-3">
+                  <a
+                    href={s.external.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 underline decoration-[#c8962e] underline-offset-4"
+                  >
+                    {s.external.label}
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="sr-only">（新しいタブで開きます）</span>
+                  </a>
+                </p>
               ) : null}
             </div>
           </article>

@@ -41,11 +41,11 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
         渡航の前から、現地にいるあいだ、帰国したあとまで。選手とご家族の連絡先になります。
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 border-t border-[#d9d1c3]">
         {items.map((i) => (
-          <div key={i.t} className="ps-card p-5">
-            <p className="font-bold text-[#14213D]">{i.t}</p>
-            <p className="mt-2">{i.d}</p>
+          <div key={i.t} className="border-b border-[#d9d1c3] py-4">
+            <h2 className="text-lg">{i.t}</h2>
+            <p className="mt-1">{i.d}</p>
           </div>
         ))}
       </div>

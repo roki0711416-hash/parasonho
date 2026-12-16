@@ -4,319 +4,135 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import HomeHero from "./home/HomeHero";
-import PartnerServices from "./PartnerServices";
-import ConsultationSection from "./ConsultationSection";
-import PricingNote from "./PricingNote";
+import LineIcon from "./LineIcon";
 import { LINE_URL } from "../lib/contact";
 import { homeMedia } from "../lib/home-media";
 import { GUIDE_PDF_PATH } from "../lib/site";
+import { CLUBS_PUBLISHED } from "../lib/clubs";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
-
-function mediaById<T extends Record<string, { src: string; className: string }>>(map: T, id: string) {
-  return (map as Record<string, { src: string; className: string } | undefined>)[id];
-}
-
-function SectionIntro({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
-  return (
-    <div className="max-w-[40rem]">
-      <p className="text-sm text-[#5c564c]">{eyebrow}</p>
-      <h2 className="mt-2 text-[clamp(1.65rem,3.4vw,2.4rem)]">{title}</h2>
-      {lead ? <p className="mt-3">{lead}</p> : null}
-    </div>
-  );
-}
 
 export default function HomePage() {
   const { locale, dict } = useI18n();
   const lp = (path = "") => localePath(locale, path);
-  const landing = dict.home.landing;
-  const contactHref = `${lp()}#contact`;
-  const isJapanese = locale === "ja";
+  const ja = locale === "ja";
+  const hero = dict.home.landing.hero;
 
-  const jumps = [
-    { href: "#about", label: isJapanese ? "サービス" : dict.common.nav.service },
-    { href: "#support-flow", label: isJapanese ? "流れ" : dict.common.nav.plans },
-    { href: "#staff-home", label: isJapanese ? "スタッフ" : dict.common.nav.staff },
-    { href: "#pricing", label: isJapanese ? "費用" : "Fees" },
-    { href: "#faq", label: isJapanese ? "質問" : dict.common.nav.faq },
-    { href: GUIDE_PDF_PATH, label: dict.common.cta.materialsShort },
+  const steps = ja
+    ? [
+        { title: "相談", body: "LINEかフォーム。無料です。" },
+        { title: "提案", body: "期間とクラブを、一人ずつ出します。" },
+        { title: "現地", body: "練習と生活を、現地で支えます。" },
+        { title: "帰国", body: "戻ったあとも、相談できます。" },
+      ]
+    : [
+        { title: "Talk", body: "LINE or the form. It is free." },
+        { title: "Plan", body: "We suggest a length of stay and a club." },
+        { title: "In Brazil", body: "Training and daily life, with local staff." },
+        { title: "Home", body: "You can still ask us after you return." },
+      ];
+
+  const links = [
+    { href: lp("/service"), label: ja ? "サービス内容" : dict.common.nav.service, note: ja ? "練習、生活、通訳" : "Training, daily life, interpreting" },
+    { href: lp("/flow"), label: ja ? "流れ" : dict.common.nav.plans, note: ja ? "相談から帰国まで" : "From the first talk to coming home" },
+    { href: lp("/about/staff"), label: ja ? "スタッフ" : dict.common.nav.staff, note: ja ? "代表の松永ケビンと、現地の人" : "Kevin Matsunaga and the local staff" },
+    { href: lp("/pricing"), label: ja ? "費用について" : "Fees", note: ja ? "金額は個別のお見積もり" : "A quote for each player" },
+    { href: lp("/faq"), label: ja ? "よくある質問" : dict.common.nav.faq, note: ja ? "未成年、言葉、費用の決まり方" : "Age, language, how fees are set" },
+    ...(CLUBS_PUBLISHED
+      ? [{ href: lp("/clubs"), label: ja ? "提携クラブ" : dict.common.nav.clubs, note: ja ? "APAFUT と Academia Paulo Miranda" : "APAFUT and Academia Paulo Miranda" }]
+      : []),
+    { href: lp("/about/company"), label: ja ? "運営者" : dict.common.nav.company, note: ja ? "個人事業、静岡県磐田市" : "Sole proprietorship in Iwata, Shizuoka" },
   ];
 
   return (
     <div className="ps-page min-h-screen">
       <SiteHeader />
-
       <main id="top">
-        <HomeHero
-          hero={landing.hero}
-          lineUrl={LINE_URL}
-          lineLabel={dict.common.cta.lineFree}
-          formHref={contactHref}
-          guideHref={GUIDE_PDF_PATH}
-          guideLabel={dict.common.cta.materials}
-        />
-
-        <nav aria-label={isJapanese ? "このページの案内" : dict.common.contents} className="border-y border-[#d9d1c3] bg-[#fbf8f2]">
-          <ul className="ps-container flex gap-x-5 gap-y-1 overflow-x-auto py-3 text-base">
-            {jumps.map((item) => (
-              <li key={item.href} className="shrink-0">
-                {item.href.startsWith("#") ? (
-                  <a href={item.href} className="inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
-                    {item.label}
-                  </a>
-                ) : (
-                  <a href={item.href} className="inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
-                    {item.label}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <section id="about" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
-          <div className="ps-container grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#1b3d2f]">
-              <Image
-                src={homeMedia.about.src}
-                alt={landing.about.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className={`object-cover ${homeMedia.about.className}`}
-              />
+        <section>
+          <div className="relative aspect-[16/9] max-h-72 w-full overflow-hidden bg-[#1b3d2f] sm:max-h-96">
+            <Image
+              src={homeMedia.hero.src}
+              alt={hero.imageAlt}
+              fill
+              priority
+              sizes="100vw"
+              className={`object-cover ${homeMedia.hero.className}`}
+            />
+          </div>
+          <div className="ps-container py-8 sm:py-12">
+            <p className="text-sm text-[#5c564c]">{ja ? "ブラジルでのサッカー留学" : "Football in Brazil"}</p>
+            <h1 className="mt-3 text-[1.7rem] leading-[1.45] sm:text-[2.5rem]">
+              {ja ? (
+                <>
+                  ブラジルでサッカーを
+                  <br />
+                  続ける人の窓口です。
+                </>
+              ) : (
+                "A local contact for playing football in Brazil."
+              )}
+            </h1>
+            <p className="mt-4 max-w-[34rem]">{ja ? "選手本人と、送り出すご家族へ。" : "For players, and for the families sending them."}</p>
+            <p className="mt-2 max-w-[34rem]">
+              {ja
+                ? "提携クラブでの練習、暮らしの立ち上げ、日本語とポルトガル語の通訳を手配します。運営は静岡県磐田市の個人事業、代表は松永ケビンです。"
+                : "We arrange club training, help settling in, and Japanese–Portuguese interpreting. Para Sonho is a sole proprietorship in Iwata, Shizuoka. Kevin Matsunaga is the representative."}
+            </p>
+            <div className="mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
+              <a href={GUIDE_PDF_PATH} className="ps-action ps-action-ink">
+                {dict.common.cta.materials}
+              </a>
+              <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="ps-action ps-action-line">
+                <LineIcon className="h-5 w-5" />
+                {dict.common.cta.lineFree}
+              </a>
             </div>
-            <div>
-              <SectionIntro eyebrow={landing.about.eyebrow} title={landing.about.title} lead={landing.about.lead} />
-              <div className="mt-6 max-w-[40rem] space-y-5 border-t border-[#d9d1c3] pt-5">
-                {landing.about.points.map((point) => (
-                  <div key={point.title}>
-                    <h3 className="text-xl">{point.title}</h3>
-                    <p className="mt-1">{point.body}</p>
-                  </div>
-                ))}
-              </div>
-              <Link href={lp("/service")} className="mt-5 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
-                {dict.common.nav.service}
+            <p className="mt-4">
+              <Link href={lp("/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+                {ja ? "フォームで相談する" : dict.common.cta.formInquiry}
               </Link>
-            </div>
+            </p>
           </div>
         </section>
 
-        <section id="worries" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
-          <div className="ps-container">
-            <SectionIntro eyebrow={landing.worries.eyebrow} title={landing.worries.title} lead={landing.worries.lead} />
-            <dl className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
-              {landing.worries.items.map((item) => (
-                <div key={item.q} className="border-b border-[#d9d1c3] py-4">
-                  <dt className="text-lg">{item.q}</dt>
-                  <dd className="mt-1">{item.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section id="strengths" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
-          <div className="ps-container">
-            <SectionIntro eyebrow={landing.strengths.eyebrow} title={landing.strengths.title} lead={landing.strengths.lead} />
-            <ul className="mt-6 divide-y divide-[#d9d1c3] border-y border-[#d9d1c3]">
-              {landing.strengths.items.map((item) => {
-                const photo = mediaById(homeMedia.strengths, item.id);
-                return (
-                  <li key={item.id} className="grid grid-cols-[5.5rem_1fr] gap-4 py-4 sm:grid-cols-[8rem_1fr]">
-                    <div className="relative aspect-square overflow-hidden bg-[#1b3d2f]">
-                      {photo ? (
-                        <Image
-                          src={photo.src}
-                          alt={item.imageAlt}
-                          fill
-                          sizes="128px"
-                          className={`object-cover ${photo.className}`}
-                        />
-                      ) : null}
-                    </div>
-                    <div className="max-w-[40rem]">
-                      <h3 className="text-xl">{item.title}</h3>
-                      <p className="mt-1">{item.body}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-
-        <section id="clubs-home" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
-          <div className="ps-container">
-            <SectionIntro eyebrow={landing.clubs.eyebrow} title={landing.clubs.title} lead={landing.clubs.lead} />
-            <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              {landing.clubs.items.map((club) => {
-                const photo = mediaById(homeMedia.clubs, club.slug);
-                return (
-                  <article key={club.slug} className="border border-[#d9d1c3] bg-[#f4f0e6]">
-                    <div className="relative aspect-[16/9]">
-                      {photo ? (
-                        <Image
-                          src={photo.src}
-                          alt={club.imageAlt}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className={`object-cover ${photo.className}`}
-                        />
-                      ) : null}
-                    </div>
-                    <div className="p-5">
-                      <p className="text-sm text-[#5c564c]">
-                        {club.region} / {landing.clubs.agesLabel} {club.ages}
-                      </p>
-                      <h3 className="mt-1 text-2xl">{club.name}</h3>
-                      <dl className="mt-3 space-y-2">
-                        <div>
-                          <dt className="font-bold">{landing.clubs.facilitiesLabel}</dt>
-                          <dd>{club.facilities}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-bold">{landing.clubs.matchesLabel}</dt>
-                          <dd>{club.matches}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-bold">{landing.clubs.rainLabel}</dt>
-                          <dd>{club.rain}</dd>
-                        </div>
-                      </dl>
-                      <Link href={lp(`/clubs/${club.slug}`)} className="ps-action ps-action-ink mt-5">
-                        {landing.clubs.detail}
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            <Link href={lp("/clubs")} className="mt-5 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
-              {landing.clubs.all}
-            </Link>
-          </div>
-        </section>
-
-        <section id="programs" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
-          <div id="plans" className="ps-container scroll-mt-24">
-            <SectionIntro eyebrow={landing.programs.eyebrow} title={landing.programs.title} lead={landing.programs.lead} />
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
-              {landing.programs.items.map((program) => {
-                const photo = mediaById(homeMedia.programs, program.id);
-                return (
-                  <article key={program.id} className="grid grid-cols-[7.5rem_1fr] gap-4 border-t border-[#d9d1c3] pt-4 sm:grid-cols-[10rem_1fr]">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#1b3d2f]">
-                      {photo ? (
-                        <Image
-                          src={photo.src}
-                          alt={program.imageAlt}
-                          fill
-                          sizes="160px"
-                          className={`object-cover ${photo.className}`}
-                        />
-                      ) : null}
-                    </div>
-                    <div>
-                      <p className="text-sm text-[#5c564c]">{program.period}</p>
-                      <h3 className="text-xl">{program.title}</h3>
-                      <p className="mt-1">{program.description}</p>
-                      <p className="mt-2 text-[#3d3832]">{program.points.join("、")}</p>
-                      <Link href={contactHref} className="mt-2 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
-                        {landing.programs.cta}
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section id="pricing" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
-          <div className="ps-container">
-            <PricingNote />
-          </div>
-        </section>
-
-        <section id="support-flow" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
-          <div className="ps-container">
-            <SectionIntro eyebrow={landing.flow.eyebrow} title={landing.flow.title} lead={landing.flow.lead} />
-            <ol className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
-              {landing.flow.steps.map((step, index) => (
-                <li key={step.title} className="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-[#d9d1c3] py-4">
-                  <span className="text-xl text-[#1b3d2f]">{index + 1}</span>
-                  <div>
-                    <h3 className="text-xl">{step.title}</h3>
-                    <p className="mt-1">{step.body}</p>
-                  </div>
+        <section className="border-t border-[#d9d1c3]">
+          <div className="ps-container py-8 sm:py-12">
+            <h2 className="text-[1.5rem] sm:text-[1.85rem]">{ja ? "進み方は、この四つです。" : "Four steps."}</h2>
+            <ol className="mt-5 max-w-[34rem] border-t border-[#d9d1c3]">
+              {steps.map((step, index) => (
+                <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-[#d9d1c3] py-3">
+                  <span className="text-[#1b3d2f]">{index + 1}</span>
+                  <p>
+                    <span className="font-bold">{step.title}</span>
+                    <span className="text-[#3d3832]"> — {step.body}</span>
+                  </p>
                 </li>
               ))}
             </ol>
+            <p className="mt-4">
+              <Link href={lp("/flow")} className="underline decoration-[#c8962e] underline-offset-4">
+                {ja ? "流れの詳細" : "The full sequence"}
+              </Link>
+            </p>
           </div>
         </section>
 
-        <section id="staff-home" className="scroll-mt-24 border-b border-[#d9d1c3] bg-[#fbf8f2] py-10 sm:py-14">
-          <div className="ps-container">
-            <SectionIntro eyebrow={landing.staff.eyebrow} title={landing.staff.title} lead={landing.staff.lead} />
-            <ul className="mt-6 divide-y divide-[#d9d1c3] border-y border-[#d9d1c3]">
-              {landing.staff.members.map((member) => {
-                const photo = mediaById(homeMedia.staff, member.id);
-                return (
-                  <li key={member.id} className="grid grid-cols-[5.5rem_1fr] gap-4 py-4 sm:grid-cols-[7rem_1fr]">
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#e7e1d4]">
-                      {photo ? (
-                        <Image
-                          src={photo.src}
-                          alt={member.imageAlt}
-                          fill
-                          sizes="112px"
-                          className={`object-cover ${photo.className}`}
-                        />
-                      ) : null}
-                    </div>
-                    <div className="max-w-[40rem] py-1">
-                      <p className="text-sm text-[#5c564c]">{member.role}</p>
-                      <h3 className="text-xl">{member.name}</h3>
-                      <p className="mt-1">{member.body}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link href={lp("/about/staff")} className="mt-4 inline-flex min-h-11 items-center underline decoration-[#c8962e] underline-offset-4">
-              {landing.staff.moreTitle}
-            </Link>
-            <p className="max-w-[40rem]">{landing.staff.moreBody}</p>
-          </div>
-        </section>
-
-        <PartnerServices copy={dict.about.partners} locale={locale} variant="home" />
-
-        <section id="faq" className="scroll-mt-24 border-b border-[#d9d1c3] py-10 sm:py-14">
-          <div className="ps-container">
-            <SectionIntro eyebrow={dict.home.faq.eyebrow} title={dict.home.faq.title} />
-            <div className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
-              {dict.home.faq.items.map((item) => (
-                <details key={item.q} className="group border-b border-[#d9d1c3]">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3">
-                    <h3 className="text-lg font-medium">{item.q}</h3>
-                    <span className="text-2xl leading-none text-[#1b3d2f] group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p className="pb-4">{item.a}</p>
-                </details>
+        <section className="border-t border-[#d9d1c3]">
+          <div className="ps-container py-8 sm:py-12">
+            <h2 className="text-[1.5rem] sm:text-[1.85rem]">{ja ? "くわしくは、各ページで。" : "More on each page."}</h2>
+            <ul className="mt-4 max-w-[34rem] border-t border-[#d9d1c3]">
+              {links.map((item) => (
+                <li key={item.href} className="border-b border-[#d9d1c3]">
+                  <Link href={item.href} className="flex min-h-14 items-baseline justify-between gap-4 py-3">
+                    <span className="text-lg">{item.label}</span>
+                    <span className="text-right text-sm text-[#5c564c]">{item.note}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
-
-        <ConsultationSection />
       </main>
-
       <SiteFooter />
     </div>
   );

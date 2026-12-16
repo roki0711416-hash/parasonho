@@ -54,7 +54,7 @@ export default function ConsultCtaButtons({
   const { locale, dict } = useI18n();
   const cta = dict.common.cta;
   const resolvedFormLabel = formLabel ?? lineLabel ?? cta.formInquiry;
-  const href = `${localePath(locale, "")}#contact`;
+  const href = localePath(locale, "/contact");
 
   const v = variantStyles[variant];
   const s = sizeStyles[size];

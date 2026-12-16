@@ -95,33 +95,19 @@ export default function ProTestPageContent() {
           </div>
         </section>
 
-        <PagePhotoSection variant="cta" className="ps-section">
-          <div className="ps-container">
-            <Reveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <p className="ps-eyebrow justify-center">{p.contactEyebrow}</p>
-                <h2 className="ps-heading mt-5">
-                  {p.contactTitle}
-                  <span className="ps-gold-text">{p.contactTitleGold}</span>
-                  {p.contactTitleEnd}
-                </h2>
-                <p className="ps-lead mx-auto mt-5 max-w-md text-sm sm:text-base">{p.contactLead}</p>
-                <ConsultCtaButtons
-                  variant="onDark"
-                  align="center"
-                  lineLabel={c.cta.lineConsult}
-                  showLineId
-                  className="mx-auto mt-9 max-w-sm sm:max-w-none"
-                />
-                <p className="mt-8">
-                  <Link href={localePath(locale, "")} className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]">
-                    {c.backToTop}
-                  </Link>
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </PagePhotoSection>
+        <section className="ps-container py-10">
+          <h2 className="text-2xl">
+            {p.contactTitle}
+            {p.contactTitleGold}
+            {p.contactTitleEnd}
+          </h2>
+          <p className="mt-3 max-w-[36rem]">{p.contactLead}</p>
+          <p className="mt-4">
+            <Link href={localePath(locale, "/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+              {c.nav.contact}
+            </Link>
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

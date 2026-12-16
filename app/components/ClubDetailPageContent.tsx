@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Camera } from "lucide-react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import ConsultCtaButtons from "./ConsultCtaButtons";
 import PagePhotoSection from "./PagePhotoSection";
 import Reveal from "./Reveal";
 import ClubFacilityGallery from "./ClubFacilityGallery";
@@ -30,7 +29,6 @@ interface ClubDetailPageContentProps {
 export default function ClubDetailPageContent({ club }: ClubDetailPageContentProps) {
   const { locale, dict } = useI18n();
   const t = dict.clubs;
-  const c = dict.common;
   const lp = (path = "") => localePath(locale, path);
   const hasFacilityGallery = Boolean(club.facilityGallery?.length);
   const hasLifeVideo = Boolean(club.lifeVideo);
@@ -148,45 +146,26 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
           )}
         </section>
 
-        <section className="ps-section ps-container">
-          <p className="ps-eyebrow">{t.supportEyebrow}</p>
-          <h2 className="ps-heading mt-4">{t.supportTitle}</h2>
-          <p className="ps-lead mt-4 max-w-2xl text-sm sm:text-base">{t.supportLead}</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="ps-container py-10 sm:py-14">
+          <h2 className="text-2xl">{t.supportTitle}</h2>
+          <p className="mt-3 max-w-[36rem]">{t.supportLead}</p>
+          <div className="mt-6 max-w-[40rem] border-t border-[#d9d1c3]">
             {t.supports.map((item) => (
-              <div key={item.title} className="ps-card border-t-4 border-[#F5B041] p-6">
-                <h3 className="text-base font-extrabold text-[#14213D]">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#111111]/65">{item.description}</p>
+              <div key={item.title} className="border-b border-[#d9d1c3] py-4">
+                <h3 className="text-lg">{item.title}</h3>
+                <p className="mt-1">{item.description}</p>
               </div>
             ))}
           </div>
+          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={lp("/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+              {t.labels.contact}
+            </Link>
+            <Link href={lp("/clubs")} className="underline decoration-[#c8962e] underline-offset-4">
+              {t.backToList}
+            </Link>
+          </p>
         </section>
-
-        <PagePhotoSection variant="cta" className="py-24">
-          <div className="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-            <h2 className="ps-heading text-2xl sm:text-3xl">{t.detailCtaTitle}</h2>
-            <p className="ps-lead mx-auto mt-4 max-w-xl text-sm sm:text-base">{t.detailCtaLead}</p>
-            <ConsultCtaButtons
-              variant="onDark"
-              align="center"
-              showLineId
-              lineLabel={t.labels.contact}
-              className="mx-auto mt-10 max-w-sm sm:max-w-none"
-            />
-            <p className="mt-6">
-              <Link
-                href={lp("/clubs")}
-                className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]"
-              >
-                {t.backToList}
-              </Link>
-              <span className="mx-3 text-white/30">/</span>
-              <Link href={lp()} className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]">
-                {c.backToTop}
-              </Link>
-            </p>
-          </div>
-        </PagePhotoSection>
       </main>
 
       <SiteFooter />

@@ -429,23 +429,8 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-@media (max-width: 767px) {
-  body {
-    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
-  }
-
-  html {
-    scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
-  }
-}
-
 body[data-nav="open"] {
   overflow: hidden;
-  padding-bottom: 0;
-}
-
-body[data-nav="open"] .ps-mobile-bar {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
