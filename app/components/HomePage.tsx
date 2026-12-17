@@ -25,8 +25,8 @@ const REASONS = [
   {
     n: "02",
     color: "#0B4F9C",
-    image: homeMedia.strengths.matches.src,
-    imageClass: homeMedia.strengths.matches.className,
+    image: "/images/reason-02-custom-plan.jpg",
+    imageClass: "object-top",
   },
   {
     n: "03",
