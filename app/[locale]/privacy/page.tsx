@@ -17,7 +17,7 @@ export async function generateMetadata({
     "/privacy",
     ja ? "プライバシー" : "Privacy",
     ja
-      ? "相談フォームで受け取る内容と、その使いみちです。運営は静岡県磐田市の個人事業、代表は松永ケビンです。"
+      ? "相談フォームで受け取る内容と、その使いみちです。"
       : "What the consultation form collects, and that it is used only to reply.",
   );
 }
@@ -40,11 +40,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           {ja
             ? "相談フォームでは、お名前、メールアドレス、希望期間、相談内容を受け取ります。受け取った内容は、相談への返信だけに使います。"
             : "The form asks for a name, email address, preferred length of stay, and a message. We use that only to reply."}
-        </p>
-        <p>
-          {ja
-            ? "運営は個人事業、代表は松永ケビン、所在地は静岡県磐田市です。"
-            : "Para Sonho is a sole proprietorship in Iwata, Shizuoka. Kevin Matsunaga is the representative."}
         </p>
         <p>
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">

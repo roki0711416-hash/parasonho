@@ -142,7 +142,6 @@ export default function HomePage() {
         formLink: "フォームで相談する",
         faqTitle: "よくある質問",
         closeTitle: "ブラジルでサッカーを続ける人の窓口です。",
-        closeLead: "運営は静岡県磐田市の個人事業、代表は松永ケビンです。",
       }
     : {
         catch1: "Football in Brazil,",
@@ -221,7 +220,6 @@ export default function HomePage() {
         formLink: "Use the form",
         faqTitle: "Questions",
         closeTitle: "A local contact for playing football in Brazil.",
-        closeLead: "A sole proprietorship in Iwata, Shizuoka. Kevin Matsunaga is the representative.",
       };
 
   return (
@@ -518,7 +516,6 @@ export default function HomePage() {
           <Image src={homeMedia.final.src} alt="" fill sizes="100vw" className={`object-cover opacity-35 ${homeMedia.final.className}`} />
           <div className="relative px-4 py-14 text-center">
             <h2 className="mx-auto max-w-xl text-2xl text-white sm:text-3xl">{t.closeTitle}</h2>
-            <p className="mx-auto mt-3 max-w-lg text-white">{t.closeLead}</p>
             <a href="#contact" className="ps-action ps-action-ink mt-6">
               {ja ? "まずは" : "A "}
               <span className="text-[#FFDF00]">{ja ? "無料" : "free"}</span>

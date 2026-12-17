@@ -30,14 +30,7 @@ export default function SiteFooter() {
   return (
     <footer className="bg-[#2F3A34] text-white">
       <div className="ps-container py-10">
-        <p className="text-sm leading-7 text-white/90">
-          {t.operator.operatorLabel}: {t.operator.operatorValue}
-          <br />
-          {t.operator.representativeLabel}: {t.operator.representativeValue}
-          <br />
-          {t.operator.locationLabel}: {t.operator.locationValue}
-        </p>
-        <ul className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
+        <ul className="flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="inline-flex min-h-11 items-center text-sm text-white">
