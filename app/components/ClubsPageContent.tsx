@@ -5,6 +5,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import Photo from "./Photo";
 import { clubs } from "../lib/clubs";
+import { presentClub } from "../lib/clubs-locale";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
 
@@ -26,7 +27,9 @@ export default function ClubsPageContent() {
         <p className="mt-4 max-w-[36rem]">{t.heroLead}</p>
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
-          {clubs.map((club) => (
+          {clubs.map((source) => {
+            const club = presentClub(source, locale);
+            return (
             <article key={club.slug}>
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#009C3B]">
                 <Photo src={club.coverImage} alt={club.name} sizes="(max-width: 1024px) 100vw, 50vw" className="h-full w-full" />
@@ -60,7 +63,8 @@ export default function ClubsPageContent() {
                 </Link>
               </p>
             </article>
-          ))}
+            );
+          })}
         </div>
       </main>
       <SiteFooter />

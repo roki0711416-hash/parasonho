@@ -11,32 +11,34 @@ import { clubs } from "../lib/clubs";
 import { homeMedia } from "../lib/home-media";
 import { GUIDE_PDF_PATH, LINE_QR_PATH } from "../lib/site";
 import { useI18n } from "../lib/i18n/I18nProvider";
+import { homeLp } from "../lib/i18n/home-lp";
 import { localePath } from "../lib/i18n/locale-path";
+import { presentClub } from "../lib/clubs-locale";
 
 const REASONS = [
   {
     n: "01",
     color: "#009C3B",
     image: homeMedia.staff.kevin.src,
-    imageClass: homeMedia.staff.kevin.className,
+    imageClass: "object-top",
   },
   {
     n: "02",
     color: "#0B4F9C",
-    image: homeMedia.strengths.matches.src,
-    imageClass: homeMedia.strengths.matches.className,
+    image: "/images/reason-02-custom-plan.jpg",
+    imageClass: "object-top",
   },
   {
     n: "03",
     color: "#22A86B",
-    image: homeMedia.staff.hiroki.src,
-    imageClass: homeMedia.staff.hiroki.className,
+    image: "/images/reason-03-family-update.jpg",
+    imageClass: "object-top",
   },
 ] as const;
 
 export default function HomePage() {
   const { locale, dict } = useI18n();
-  const ja = locale === "ja";
+  const t = homeLp(locale);
   const lp = (path = "") => localePath(locale, path);
   const [openReason, setOpenReason] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -63,164 +65,6 @@ export default function HomePage() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
-
-  const t = ja
-    ? {
-        catch1: "ブラジルで、",
-        catch2: "本気のサッカー留学を。",
-        catchLead: "提携クラブでの練習と、現地の生活を支えます。",
-        badges: ["日本語と\nポルトガル語", "短期〜長期\nまで個別", "保護者へ\n状況共有"],
-        band: "期間もクラブも、決まっていなくて大丈夫です。",
-        ctaKicker: "＼ LINEで気軽に！ ／",
-        ctaRest: "で相談する",
-        reassure: "無理な勧誘は一切いたしませんので、ご安心ください。",
-        bubble: "あなたに合うブラジル留学プランを",
-        consultTitle: "無料相談でわかること",
-        boxes: [
-          { title: "期間・目的に合うプラン", body: "短期から長期まで、目標を聞いて一人ずつ提案します。" },
-          { title: "クラブと滞在のイメージ", body: "提携クラブと、現地での生活の立ち上げを案内します。" },
-          { title: "費用の決まり方", body: "金額の掲載はありません。内訳は個別見積もりです。" },
-        ],
-        aboutKicker: "新しい留学のかたち",
-        aboutTitle: "Para Sonhoとは？",
-        aboutLead: "渡航前から帰国後まで、練習・生活・通訳の窓口になります。",
-        solo: "個人での手配",
-        ours: "Para Sonho",
-        phases: [
-          {
-            phase: "渡航前",
-            solo: "クラブ、住まい、手続きを自分で探す。",
-            ours: "練習先の調整と、ビザ・航空券・持ち物の手続きを手伝います。",
-          },
-          {
-            phase: "現地",
-            solo: "言葉と生活を、自分で回す。",
-            ours: "生活の立ち上げ、通訳、空港からの移動、滞在中の相談を現地で支えます。",
-          },
-          {
-            phase: "帰国後",
-            solo: "現地との連絡は、自分で続ける。",
-            ours: "帰国後のプレーや、次の渡航についても相談できます。",
-          },
-        ],
-        whyLead: "選ばれる理由は、この3つです。",
-        whyTitle: "3つの理由",
-        reasons: [
-          {
-            title: "日本語とポルトガル語",
-            heading: "代表の松永ケビンが、現地で対応します。",
-            body: "生活と手続きを、日本語とポルトガル語で担当します。サッカー・フットサル歴は15年です。",
-          },
-          {
-            title: "一人ずつプランを提案",
-            heading: "決まりきったコースはありません。",
-            body: "目標と期間を聞いて、クラブの候補を含めて提案します。費用は個別見積もりで、金額はサイトに載せていません。",
-          },
-          {
-            title: "保護者の方にも連絡",
-            heading: "日本にいるご家族にも、様子が届きます。",
-            body: "到着の連絡、滞在中の様子、急なときの連絡を共有します。清水裕基は留学コーディネーター / サッカーサポートです。代表ではありません。",
-          },
-        ],
-        stepsTitle: "渡航までの4ステップ",
-        steps: [
-          { title: "相談", body: "LINEかフォーム。無料です。" },
-          { title: "提案", body: "期間とクラブを、一人ずつ出します。" },
-          { title: "現地", body: "練習と生活を、現地で支えます。" },
-          { title: "帰国", body: "戻ったあとも、相談できます。" },
-        ],
-        staffTitle: "スタッフ",
-        staffLead: "代表は松永ケビンです。清水裕基は留学コーディネーター / サッカーサポートです。",
-        staff: [
-          { name: "松永 ケビン", role: "代表", note: "日本語・ポルトガル語。サッカー・フットサル歴15年。", image: homeMedia.staff.kevin.src },
-          { name: "清水 裕基", role: "留学コーディネーター / サッカーサポート", note: "サッカー歴13年。留学の調整を担当します。", image: homeMedia.staff.hiroki.src },
-        ],
-        clubsTitle: "提携クラブ",
-        more: "詳しく見る",
-        contactTitle: "まずは、無料で話を聞かせてください。",
-        contactLead: "LINE、資料PDF、フォームのどれからでも大丈夫です。",
-        formLink: "フォームで相談する",
-        faqTitle: "よくある質問",
-        closeTitle: "ブラジルでサッカーを続ける人の窓口です。",
-      }
-    : {
-        catch1: "Football in Brazil,",
-        catch2: "with people on the ground.",
-        catchLead: "Club training, daily life, and interpreting.",
-        badges: ["Japanese &\nPortuguese", "Short to\nlong stays", "Updates\nfor parents"],
-        band: "You do not need a club or dates yet.",
-        ctaKicker: "Start on LINE",
-        ctaRest: " consultation",
-        reassure: "There is no hard sell.",
-        bubble: "A plan that fits this player",
-        consultTitle: "What a free talk covers",
-        boxes: [
-          { title: "Length and purpose", body: "We suggest a plan for that player, from a short stay to a long one." },
-          { title: "Club and daily life", body: "Partner clubs, and help settling in." },
-          { title: "How fees are set", body: "No prices on the site. Each quote is individual." },
-        ],
-        aboutKicker: "What we do",
-        aboutTitle: "What is Para Sonho?",
-        aboutLead: "A contact for training, daily life, and interpreting, from before the trip until after the return.",
-        solo: "Arranging it yourself",
-        ours: "Para Sonho",
-        phases: [
-          {
-            phase: "Before",
-            solo: "You find the club, housing, and paperwork yourself.",
-            ours: "We help arrange training and the visa, flights, and packing.",
-          },
-          {
-            phase: "In Brazil",
-            solo: "Language and daily life are on you.",
-            ours: "Settling in, interpreting, the airport transfer, and someone to ask while you stay.",
-          },
-          {
-            phase: "After",
-            solo: "You keep in touch with Brazil yourself.",
-            ours: "You can still ask us about playing at home, or the next trip.",
-          },
-        ],
-        whyLead: "Three reasons families write to us.",
-        whyTitle: "3 reasons",
-        reasons: [
-          {
-            title: "Japanese and Portuguese",
-            heading: "Kevin Matsunaga, the representative, handles Brazil in both languages.",
-            body: "Daily life and paperwork. 15 years in football and futsal.",
-          },
-          {
-            title: "A plan for each player",
-            heading: "There is no single package.",
-            body: "We ask about the goal and the length of stay, then suggest a club. Fees are quoted individually. No amounts are listed here.",
-          },
-          {
-            title: "Parents stay in the loop",
-            heading: "Families in Japan hear how it is going.",
-            body: "Arrival, updates during the stay, and a contact if something urgent happens. Hiroki Shimizu is the study coordinator and football support. He is not the representative.",
-          },
-        ],
-        stepsTitle: "Four steps",
-        steps: [
-          { title: "Talk", body: "LINE or the form. It is free." },
-          { title: "Plan", body: "A length of stay and a club, for that player." },
-          { title: "In Brazil", body: "Training and daily life, with local staff." },
-          { title: "Home", body: "You can still ask us after you return." },
-        ],
-        staffTitle: "Staff",
-        staffLead: "Kevin Matsunaga is the representative. Hiroki Shimizu is the study coordinator and football support.",
-        staff: [
-          { name: "Kevin Matsunaga", role: "Representative", note: "Japanese and Portuguese. 15 years in football and futsal.", image: homeMedia.staff.kevin.src },
-          { name: "Hiroki Shimizu", role: "Study coordinator / football support", note: "13 years in football. He coordinates the stay.", image: homeMedia.staff.hiroki.src },
-        ],
-        clubsTitle: "Partner clubs",
-        more: "Read more",
-        contactTitle: "Start with a free conversation.",
-        contactLead: "LINE, the PDF, or the form.",
-        formLink: "Use the form",
-        faqTitle: "Questions",
-        closeTitle: "A local contact for playing football in Brazil.",
-      };
 
   return (
     <div className="min-h-screen bg-white text-[#333333]">
@@ -274,9 +118,9 @@ export default function HomePage() {
             >
               <span className="text-xs font-bold">{t.ctaKicker}</span>
               <span className="text-lg font-extrabold leading-tight">
-                {ja ? "まずは" : "A "}
-                <span className="text-[#FFDF00]">{ja ? "無料" : "free"}</span>
-                {t.ctaRest}
+                {t.ctaBefore}
+                <span className="text-[#FFDF00]">{t.ctaFree}</span>
+                {t.ctaAfter}
                 <span aria-hidden="true"> ›</span>
               </span>
             </a>
@@ -371,9 +215,9 @@ export default function HomePage() {
                       </span>
                     </button>
                     {open ? (
-                      <div className="mt-2 grid gap-4 rounded-2xl border border-[#d5e6dc] bg-white p-4 sm:grid-cols-[9rem_1fr]">
-                        <div className="relative h-36 overflow-hidden rounded-xl bg-[#F2FBF5]">
-                          <Image src={meta.image} alt="" fill sizes="160px" className={`object-cover ${meta.imageClass}`} />
+                      <div className="mt-2 grid gap-4 rounded-2xl border border-[#d5e6dc] bg-white p-4 sm:grid-cols-[14rem_1fr]">
+                        <div className="relative aspect-video overflow-hidden rounded-xl bg-[#F2FBF5]">
+                          <Image src={meta.image} alt="" fill sizes="224px" className={`object-cover ${meta.imageClass}`} />
                         </div>
                         <div>
                           <h3 className="text-lg">
@@ -411,10 +255,12 @@ export default function HomePage() {
             <h2 className="mt-12 text-center text-2xl">{t.staffTitle}</h2>
             <p className="mx-auto mt-2 max-w-xl text-center">{t.staffLead}</p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {t.staff.map((person) => (
+              {t.staff.map((person, index) => {
+                const photo = index === 0 ? homeMedia.staff.kevin : homeMedia.staff.hiroki;
+                return (
                 <li key={person.name} className="grid grid-cols-[5.5rem_1fr] gap-4 rounded-2xl bg-white p-4">
                   <div className="relative h-24 overflow-hidden rounded-xl bg-[#e7f3ec]">
-                    <Image src={person.image} alt="" fill sizes="96px" className="object-cover object-[center_18%]" />
+                    <Image src={photo.src} alt="" fill sizes="96px" className={`object-cover ${index === 0 ? "object-top" : photo.className}`} />
                   </div>
                   <div>
                     <h3 className="text-lg">{person.name}</h3>
@@ -422,7 +268,8 @@ export default function HomePage() {
                     <p className="mt-1 text-sm">{person.note}</p>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             <p className="mt-4 text-center">
               <Link href={lp("/about/staff")} className="font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
@@ -432,25 +279,28 @@ export default function HomePage() {
 
             <h2 className="mt-12 text-center text-2xl">{t.clubsTitle}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {clubs.map((club) => (
+              {clubs.map((club) => {
+                const shown = presentClub(club, locale);
+                return (
                 <li key={club.slug} className="overflow-hidden rounded-2xl bg-white">
                   <div className="relative h-40">
-                    <Image src={club.coverImage} alt={club.name} fill sizes="(max-width:640px) 100vw, 50vw" className="object-cover" />
+                    <Image src={shown.coverImage} alt={shown.name} fill sizes="(max-width:640px) 100vw, 50vw" className="object-cover" />
                   </div>
                   <div className="p-4">
-                    <h3 className="text-lg">{club.name}</h3>
-                    <p className="mt-1 text-sm">{club.location}</p>
-                    <p className="text-sm">{club.ages}</p>
-                    <Link href={lp(`/clubs/${club.slug}`)} className="mt-2 inline-flex font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
+                    <h3 className="text-lg">{shown.name}</h3>
+                    <p className="mt-1 text-sm">{shown.location}</p>
+                    <p className="text-sm">{shown.ages}</p>
+                    <Link href={lp(`/clubs/${shown.slug}`)} className="mt-2 inline-flex font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
                       {t.more}
                     </Link>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             <p className="mt-4 text-center text-sm">
               <Link href={lp("/pricing")} className="font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
-                {ja ? "費用について" : "How fees are set"}
+                {t.feesLink}
               </Link>
             </p>
           </div>
@@ -468,7 +318,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={LINE_QR_PATH}
-              alt={ja ? "公式LINEのQRコード" : "Official LINE QR code"}
+              alt={t.lineQrAlt}
               width={160}
               height={160}
               className="mx-auto mt-4 h-40 w-40 border border-[#d5e6dc] bg-white p-1"
@@ -517,9 +367,9 @@ export default function HomePage() {
           <div className="relative px-4 py-14 text-center">
             <h2 className="mx-auto max-w-xl text-2xl text-white sm:text-3xl">{t.closeTitle}</h2>
             <a href="#contact" className="ps-action ps-action-ink mt-6">
-              {ja ? "まずは" : "A "}
-              <span className="text-[#FFDF00]">{ja ? "無料" : "free"}</span>
-              {t.ctaRest}
+              {t.ctaBefore}
+              <span className="text-[#FFDF00]">{t.ctaFree}</span>
+              {t.ctaAfter}
             </a>
           </div>
         </section>
@@ -534,9 +384,9 @@ export default function HomePage() {
       >
         <span className="text-[11px] font-bold">{t.ctaKicker}</span>
         <span className="text-base font-extrabold">
-          {ja ? "まずは" : "A "}
-          <span className="text-[#FFDF00]">{ja ? "無料" : "free"}</span>
-          {t.ctaRest} ›
+          {t.ctaBefore}
+          <span className="text-[#FFDF00]">{t.ctaFree}</span>
+          {t.ctaAfter} ›
         </span>
       </a>
     </div>
