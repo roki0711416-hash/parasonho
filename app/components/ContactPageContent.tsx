@@ -7,7 +7,7 @@ import { LINE_QR_PATH } from "../lib/site";
 import { useI18n } from "../lib/i18n/I18nProvider";
 
 export default function ContactPageContent() {
-  const { locale, dict } = useI18n();
+  const { dict } = useI18n();
   const consult = dict.common.consult;
 
   return (
@@ -17,7 +17,7 @@ export default function ContactPageContent() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={LINE_QR_PATH}
-            alt={locale === "ja" ? "公式LINEのQRコード" : "Official LINE QR code"}
+            alt={dict.common.lineQrAlt}
             width={160}
             height={160}
             className="h-40 w-40 border border-[#d5e6dc] bg-white p-1"

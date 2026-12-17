@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Photo from "./Photo";
 import PhotoBackdrop from "./PhotoBackdrop";
+import { useI18n } from "../lib/i18n/I18nProvider";
 import { FIELD_IMAGE, HERO_IMAGE } from "../lib/images";
 
 type PagePhotoSectionVariant = "hero" | "footer" | "cta";
@@ -15,10 +18,28 @@ interface PagePhotoSectionProps {
   priority?: boolean;
 }
 
-const defaultImage: Record<PagePhotoSectionVariant, { src: string; alt: string }> = {
-  hero: { src: HERO_IMAGE, alt: "ブラジルのグラウンドで練習する選手" },
-  footer: { src: FIELD_IMAGE, alt: "ブラジルの天然芝グラウンド" },
-  cta: { src: FIELD_IMAGE, alt: "ブラジルの天然芝グラウンド" },
+const defaultSrc: Record<PagePhotoSectionVariant, string> = {
+  hero: HERO_IMAGE,
+  footer: FIELD_IMAGE,
+  cta: FIELD_IMAGE,
+};
+
+const defaultAlt: Record<"ja" | "en" | "pt", Record<PagePhotoSectionVariant, string>> = {
+  ja: {
+    hero: "ブラジルのグラウンドで練習する選手",
+    footer: "ブラジルの天然芝グラウンド",
+    cta: "ブラジルの天然芝グラウンド",
+  },
+  en: {
+    hero: "Players training on a pitch in Brazil",
+    footer: "A natural grass pitch in Brazil",
+    cta: "A natural grass pitch in Brazil",
+  },
+  pt: {
+    hero: "Jogadores treinando em um campo no Brasil",
+    footer: "Um campo de grama natural no Brasil",
+    cta: "Um campo de grama natural no Brasil",
+  },
 };
 
 export default function PagePhotoSection({
@@ -30,7 +51,9 @@ export default function PagePhotoSection({
   contentClassName = "",
   priority = false,
 }: PagePhotoSectionProps) {
-  const image = defaultImage[variant];
+  const { locale } = useI18n();
+  const alts = locale === "ja" || locale === "pt" ? defaultAlt[locale] : defaultAlt.en;
+  const image = { src: defaultSrc[variant], alt: alts[variant] };
 
   if (variant === "hero") {
     return (

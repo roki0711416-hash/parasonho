@@ -19,12 +19,12 @@ export default function SiteFooter() {
     { href: lp("/service"), label: ja ? "サービス内容" : t.nav.service },
     { href: lp("/flow"), label: ja ? "流れ" : t.nav.plans },
     { href: lp("/about/staff"), label: t.nav.staff },
-    { href: lp("/pricing"), label: ja ? "費用について" : "Fees" },
+    { href: lp("/pricing"), label: t.fees },
     { href: lp("/faq"), label: t.nav.faq },
     ...(CLUBS_PUBLISHED ? [{ href: lp("/clubs"), label: t.nav.clubs }] : []),
     { href: lp("/about/company"), label: ja ? "運営者" : t.nav.company },
     { href: lp("/contact"), label: t.nav.contact },
-    { href: lp("/privacy"), label: ja ? "プライバシー" : "Privacy" },
+    { href: lp("/privacy"), label: t.privacy },
   ];
 
   return (

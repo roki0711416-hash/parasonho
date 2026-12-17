@@ -10,6 +10,7 @@ import ClubFacilityGallery from "./ClubFacilityGallery";
 import ClubSectionBody from "./ClubSectionBody";
 import ClubYoutubeEmbed from "./ClubYoutubeEmbed";
 import type { Club, ClubSectionKey } from "../lib/clubs";
+import { presentClub } from "../lib/clubs-locale";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
 
@@ -26,8 +27,9 @@ interface ClubDetailPageContentProps {
   club: Club;
 }
 
-export default function ClubDetailPageContent({ club }: ClubDetailPageContentProps) {
+export default function ClubDetailPageContent({ club: source }: ClubDetailPageContentProps) {
   const { locale, dict } = useI18n();
+  const club = presentClub(source, locale);
   const t = dict.clubs;
   const lp = (path = "") => localePath(locale, path);
   const hasFacilityGallery = Boolean(club.facilityGallery?.length);
@@ -49,10 +51,14 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
             <p className="ps-eyebrow">{t.detailEyebrow}</p>
             <h1 className="ps-heading mt-3">{club.name}</h1>
             <p className="mt-4">
-              {t.labels.location}：{club.location}
+              {t.labels.location}
+              {locale === "ja" ? "：" : ": "}
+              {club.location}
             </p>
             <p>
-              {t.labels.ages}：{club.ages}
+              {t.labels.ages}
+              {locale === "ja" ? "：" : ": "}
+              {club.ages}
             </p>
             {club.instagram && (
               <p className="mt-3">
@@ -95,7 +101,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
                 <Reveal key={key}>
                   <article className="ps-card h-full p-6 sm:p-7 lg:col-span-2">
                     <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles[key]}</h2>
-                    <ClubSectionBody content={club.sections[key]} />
+                    <ClubSectionBody content={club.sections[key]} mapLabel={dict.common.map} />
                   </article>
                 </Reveal>
               ))}
@@ -105,7 +111,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
             <Reveal>
               <article className="ps-card mt-6 p-6 sm:p-8">
                 <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles.facilities}</h2>
-                <ClubSectionBody content={club.sections.facilities} className="max-w-3xl" />
+                <ClubSectionBody content={club.sections.facilities} className="max-w-3xl" mapLabel={dict.common.map} />
                 <ClubFacilityGallery photos={club.facilityGallery!} />
                 {club.facilityVideo && (
                   <ClubYoutubeEmbed video={club.facilityVideo} className="mt-8" />
@@ -121,7 +127,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
                 <Reveal key={key} delay={index * 40}>
                   <article className="ps-card h-full p-6 sm:p-7">
                     <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles[key]}</h2>
-                    <ClubSectionBody content={club.sections[key]} />
+                    <ClubSectionBody content={club.sections[key]} mapLabel={dict.common.map} />
                   </article>
                 </Reveal>
               ))}
@@ -132,14 +138,14 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
               <Reveal>
                 <article className="ps-card mt-6 p-6 sm:p-8">
                   <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles.life}</h2>
-                  <ClubSectionBody content={club.sections.life} className="max-w-3xl" />
+                  <ClubSectionBody content={club.sections.life} className="max-w-3xl" mapLabel={dict.common.map} />
                   <ClubYoutubeEmbed video={club.lifeVideo} className="mt-8" />
                 </article>
               </Reveal>
               <Reveal>
                 <article className="ps-card mt-6 p-6 sm:p-7">
                   <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles.location}</h2>
-                  <ClubSectionBody content={club.sections.location} />
+                  <ClubSectionBody content={club.sections.location} mapLabel={dict.common.map} />
                 </article>
               </Reveal>
             </>
