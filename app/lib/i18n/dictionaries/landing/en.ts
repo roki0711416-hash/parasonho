@@ -5,7 +5,7 @@ const landing: LandingCopy = {
     eyebrow: "Football in Brazil",
     titleLines: ["A local contact for players", "continuing football in Brazil."],
     subtitle: "For players, and for the families sending them.",
-    lead: "Club training, help settling in, and Japanese–Portuguese interpreting. Para Sonho is a sole proprietorship in Iwata, Shizuoka. Kevin Matsunaga is the representative.",
+    lead: "Club training, help settling in, and Japanese–Portuguese interpreting.",
     secondaryCta: "Short consultation form",
     imageAlt: "Players and partner-club staff standing together on a pitch in Brazil",
   },

@@ -36,7 +36,7 @@ export default async function AboutIndex({ params }: { params: Promise<{ locale:
     <>
       <h1 className="text-[clamp(1.85rem,4vw,2.6rem)]">Para Sonho</h1>
       <p className="mt-4">
-        ブラジルの提携クラブでサッカーを続ける選手と、その家族のための窓口です。運営は静岡県磐田市の個人事業、代表は松永ケビンです。
+        ブラジルの提携クラブでサッカーを続ける選手と、その家族のための窓口です。
       </p>
       <ul className="mt-8 border-t border-[#d5e6dc]">
         {sections.map((s) => (

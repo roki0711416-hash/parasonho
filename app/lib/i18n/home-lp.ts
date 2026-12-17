@@ -37,7 +37,6 @@ export type HomeLpCopy = {
   lineQrAlt: string;
   faqTitle: string;
   closeTitle: string;
-  closeLead: string;
 };
 
 const ja: HomeLpCopy = {
@@ -121,7 +120,6 @@ const ja: HomeLpCopy = {
   lineQrAlt: "公式LINEのQRコード",
   faqTitle: "よくある質問",
   closeTitle: "ブラジルでサッカーを続ける人の窓口です。",
-  closeLead: "運営は静岡県磐田市の個人事業、代表は松永ケビンです。",
 };
 
 const en: HomeLpCopy = {
@@ -205,7 +203,6 @@ const en: HomeLpCopy = {
   lineQrAlt: "Official LINE QR code",
   faqTitle: "Questions",
   closeTitle: "A local contact for playing football in Brazil.",
-  closeLead: "A sole proprietorship in Iwata, Shizuoka. Kevin Matsunaga is the representative.",
 };
 
 const pt: HomeLpCopy = {
@@ -293,7 +290,6 @@ const pt: HomeLpCopy = {
   lineQrAlt: "QR code do LINE oficial",
   faqTitle: "Perguntas frequentes",
   closeTitle: "O contato de quem segue jogando futebol no Brasil.",
-  closeLead: "Negócio individual em Iwata, Shizuoka. O representante é Kevin Matsunaga.",
 };
 
 export function homeLp(locale: Locale): HomeLpCopy {

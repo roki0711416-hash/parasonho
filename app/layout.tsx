@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s｜Para Sonho / パラソーニョ",
   },
   description:
-    "Para Sonho（パラソーニョ）は、ブラジルの提携クラブでサッカーを続ける選手を支えます。練習の調整、生活、通訳、チーム遠征まで。運営は静岡県磐田市の個人事業、代表は松永ケビンです。費用は個別見積もりです。",
+    "Para Sonho（パラソーニョ）は、ブラジルの提携クラブでサッカーを続ける選手を支えます。練習の調整、生活、通訳、チーム遠征まで。費用は個別見積もりです。",
   keywords: [
     "パラソーニョ",
     "Para Sonho",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Para Sonho / パラソーニョ",
     title: "Para Sonho｜ブラジルサッカー留学・海外サッカー挑戦サポート",
     description:
-      "ブラジルの提携クラブでの練習、生活、通訳を支えるサッカー留学サポート。運営は静岡県磐田市、代表は松永ケビンです。",
+      "ブラジルの提携クラブでの練習、生活、通訳を支えるサッカー留学サポート。",
     images: [
       {
         url: OG_IMAGE.url,

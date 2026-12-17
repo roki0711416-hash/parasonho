@@ -66,7 +66,6 @@ export default function HomePage() {
     };
   }, []);
 
-
   return (
     <div className="min-h-screen bg-white text-[#333333]">
       <SiteHeader />
@@ -367,7 +366,6 @@ export default function HomePage() {
           <Image src={homeMedia.final.src} alt="" fill sizes="100vw" className={`object-cover opacity-35 ${homeMedia.final.className}`} />
           <div className="relative px-4 py-14 text-center">
             <h2 className="mx-auto max-w-xl text-2xl text-white sm:text-3xl">{t.closeTitle}</h2>
-            <p className="mx-auto mt-3 max-w-lg text-white">{t.closeLead}</p>
             <a href="#contact" className="ps-action ps-action-ink mt-6">
               {t.ctaBefore}
               <span className="text-[#FFDF00]">{t.ctaFree}</span>
