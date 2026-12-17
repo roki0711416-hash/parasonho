@@ -170,7 +170,7 @@ const landing: LandingCopy = {
   staff: {
     eyebrow: "STAFF",
     title: "People beside the player",
-    lead: "The representative, a local advisor, and a study-abroad coordinator support players from Japan and Brazil.",
+    lead: "The representative, the study-abroad coordinator, and a local advisor.",
     moreTitle: "Staff",
     moreBody: "Fuller careers are on the staff page.",
     members: [
@@ -178,21 +178,21 @@ const landing: LandingCopy = {
         id: "kevin",
         name: "Kevin Matsunaga",
         role: "Representative",
-        body: "He supports daily life, paperwork, and club communication in Japanese and Portuguese.",
+        body: "Daily life and paperwork in Brazil, in Japanese and Portuguese.",
         imageAlt: "Kevin Matsunaga, representative",
       },
       {
         id: "wellington",
         name: "Wellington Monteiro",
         role: "Special advisor",
-        body: "A former professional player and coach. He advises on play, next steps, and club choice.",
+        body: "Former professional and coach. Advice on play, next steps, and club choice.",
         imageAlt: "Wellington Monteiro, special advisor",
       },
       {
         id: "hiroki",
         name: "Hiroki Shimizu",
         role: "Study-abroad coordinator / football support",
-        body: "Santos FC U-17 trainee, Lajeadense, and C.E. União. He coordinates a plan for each player, drawing on his playing experience at clubs in Brazil.",
+        body: "Playing experience at clubs in Brazil, shaped into each player's plan.",
         imageAlt: "Hiroki Shimizu, study-abroad coordinator",
       },
     ],

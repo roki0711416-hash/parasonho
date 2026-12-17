@@ -12,6 +12,7 @@ import { homeMedia } from "../lib/home-media";
 import { GUIDE_PDF_PATH, LINE_QR_PATH } from "../lib/site";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
+import StaffShowcase from "./StaffShowcase";
 
 const REASONS = [
   {
@@ -109,7 +110,7 @@ export default function HomePage() {
           {
             title: "日本語とポルトガル語",
             heading: "代表の松永ケビンが、現地で対応します。",
-            body: "生活と手続きを、日本語とポルトガル語で担当します。サッカー・フットサル歴は15年です。",
+            body: "生活と手続きを、日本語とポルトガル語で担当します。",
           },
           {
             title: "一人ずつプランを提案",
@@ -119,7 +120,7 @@ export default function HomePage() {
           {
             title: "保護者の方にも連絡",
             heading: "日本にいるご家族にも、様子が届きます。",
-            body: "到着の連絡、滞在中の様子、急なときの連絡を共有します。清水裕基は留学コーディネーター / サッカーサポートです。代表ではありません。",
+            body: "到着の連絡、滞在中の様子、急なときの連絡を共有します。",
           },
         ],
         stepsTitle: "渡航までの4ステップ",
@@ -128,12 +129,6 @@ export default function HomePage() {
           { title: "提案", body: "期間とクラブを、一人ずつ出します。" },
           { title: "現地", body: "練習と生活を、現地で支えます。" },
           { title: "帰国", body: "戻ったあとも、相談できます。" },
-        ],
-        staffTitle: "スタッフ",
-        staffLead: "代表は松永ケビンです。清水裕基は留学コーディネーター / サッカーサポートです。",
-        staff: [
-          { name: "松永 ケビン", role: "代表", note: "日本語・ポルトガル語。サッカー・フットサル歴15年。", image: homeMedia.staff.kevin.src },
-          { name: "清水 裕基", role: "留学コーディネーター / サッカーサポート", note: "サッカー歴13年。留学の調整を担当します。", image: homeMedia.staff.hiroki.src },
         ],
         clubsTitle: "提携クラブ",
         more: "詳しく見る",
@@ -187,7 +182,7 @@ export default function HomePage() {
           {
             title: "Japanese and Portuguese",
             heading: "Kevin Matsunaga, the representative, handles Brazil in both languages.",
-            body: "Daily life and paperwork. 15 years in football and futsal.",
+            body: "Daily life and paperwork, in Japanese and Portuguese.",
           },
           {
             title: "A plan for each player",
@@ -197,7 +192,7 @@ export default function HomePage() {
           {
             title: "Parents stay in the loop",
             heading: "Families in Japan hear how it is going.",
-            body: "Arrival, updates during the stay, and a contact if something urgent happens. Hiroki Shimizu is the study coordinator and football support. He is not the representative.",
+            body: "Arrival, updates during the stay, and a contact if something urgent happens.",
           },
         ],
         stepsTitle: "Four steps",
@@ -206,12 +201,6 @@ export default function HomePage() {
           { title: "Plan", body: "A length of stay and a club, for that player." },
           { title: "In Brazil", body: "Training and daily life, with local staff." },
           { title: "Home", body: "You can still ask us after you return." },
-        ],
-        staffTitle: "Staff",
-        staffLead: "Kevin Matsunaga is the representative. Hiroki Shimizu is the study coordinator and football support.",
-        staff: [
-          { name: "Kevin Matsunaga", role: "Representative", note: "Japanese and Portuguese. 15 years in football and futsal.", image: homeMedia.staff.kevin.src },
-          { name: "Hiroki Shimizu", role: "Study coordinator / football support", note: "13 years in football. He coordinates the stay.", image: homeMedia.staff.hiroki.src },
         ],
         clubsTitle: "Partner clubs",
         more: "Read more",
@@ -407,30 +396,14 @@ export default function HomePage() {
                 {t.more}
               </Link>
             </p>
+          </div>
+        </section>
 
-            <h2 className="mt-12 text-center text-2xl">{t.staffTitle}</h2>
-            <p className="mx-auto mt-2 max-w-xl text-center">{t.staffLead}</p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {t.staff.map((person) => (
-                <li key={person.name} className="grid grid-cols-[5.5rem_1fr] gap-4 rounded-2xl bg-white p-4">
-                  <div className="relative h-24 overflow-hidden rounded-xl bg-[#e7f3ec]">
-                    <Image src={person.image} alt="" fill sizes="96px" className="object-cover object-[center_18%]" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg">{person.name}</h3>
-                    <p className="text-sm font-bold text-[#007A33]">{person.role}</p>
-                    <p className="mt-1 text-sm">{person.note}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-center">
-              <Link href={lp("/about/staff")} className="font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
-                {t.more}
-              </Link>
-            </p>
+        <StaffShowcase />
 
-            <h2 className="mt-12 text-center text-2xl">{t.clubsTitle}</h2>
+        <section className="bg-[#F2FBF5] px-4 py-14">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-center text-2xl">{t.clubsTitle}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {clubs.map((club) => (
                 <li key={club.slug} className="overflow-hidden rounded-2xl bg-white">
