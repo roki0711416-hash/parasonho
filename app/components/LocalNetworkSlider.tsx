@@ -115,7 +115,7 @@ export default function LocalNetworkSlider() {
                         style={{ objectPosition: slide.objectPosition ?? "center center" }}
                       />
                     </div>
-                    <p className="px-4 py-3.5 text-xs leading-5 font-semibold text-[#14213D]/80 sm:px-5 sm:text-sm sm:leading-6">
+                    <p className="px-4 py-3.5 text-xs leading-5 font-semibold text-[#0B4F9C]/80 sm:px-5 sm:text-sm sm:leading-6">
                       {slide.caption}
                     </p>
                   </div>
@@ -131,7 +131,7 @@ export default function LocalNetworkSlider() {
                 onClick={prev}
                 disabled={safeIndex === 0}
                 aria-label={t.prev}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-white text-[#14213D] transition hover:border-[#F5B041]/50 hover:text-[#F5B041] disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-white text-[#0B4F9C] transition hover:border-[#D9A525]/50 hover:text-[#D9A525] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -140,7 +140,7 @@ export default function LocalNetworkSlider() {
                 onClick={next}
                 disabled={safeIndex >= maxIndex}
                 aria-label={t.next}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-white text-[#14213D] transition hover:border-[#F5B041]/50 hover:text-[#F5B041] disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-white text-[#0B4F9C] transition hover:border-[#D9A525]/50 hover:text-[#D9A525] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -156,7 +156,7 @@ export default function LocalNetworkSlider() {
                   aria-label={`${t.page} ${i + 1}`}
                   onClick={() => goTo(i)}
                   className={`h-2.5 rounded-full transition ${
-                    i === safeIndex ? "w-6 bg-[#F5B041]" : "w-2.5 bg-[#14213D]/20 hover:bg-[#14213D]/35"
+                    i === safeIndex ? "w-6 bg-[#D9A525]" : "w-2.5 bg-[#0B4F9C]/20 hover:bg-[#0B4F9C]/35"
                   }`}
                 />
               ))}

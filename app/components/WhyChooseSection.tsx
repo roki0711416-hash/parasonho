@@ -41,7 +41,7 @@ export default function WhyChooseSection() {
                 <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#22C55E]/10 text-[#16A34A]">
                   {icons[i]}
                 </div>
-                <h3 className="mt-6 text-lg font-black leading-snug text-[#14213D] sm:text-xl">{reason.title}</h3>
+                <h3 className="mt-6 text-lg font-black leading-snug text-[#0B4F9C] sm:text-xl">{reason.title}</h3>
                 <p className="ps-lead mt-4 flex-1 text-sm leading-7">{reason.description}</p>
               </article>
             </Reveal>

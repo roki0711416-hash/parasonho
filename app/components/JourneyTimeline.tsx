@@ -20,8 +20,8 @@ export default function JourneyTimeline({ steps }: { steps: JourneyStep[] }) {
               className="relative sm:grid sm:grid-cols-2 sm:items-center sm:gap-10"
             >
               <span className="absolute left-[1.35rem] top-1 z-10 -translate-x-1/2 sm:left-1/2">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white ring-2 ring-[#F5B041]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F5B041]" />
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white ring-2 ring-[#D9A525]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D9A525]" />
                 </span>
               </span>
 
@@ -37,10 +37,10 @@ export default function JourneyTimeline({ steps }: { steps: JourneyStep[] }) {
                   <div
                     className={`flex items-center gap-3 ${isRight ? "" : "sm:flex-row-reverse"}`}
                   >
-                    <span className="text-3xl font-black text-[#F5B041]/25">{step.no}</span>
-                    <h3 className="text-xl font-black text-[#14213D] sm:text-2xl">{step.title}</h3>
+                    <span className="text-3xl font-black text-[#D9A525]/25">{step.no}</span>
+                    <h3 className="text-xl font-black text-[#0B4F9C] sm:text-2xl">{step.title}</h3>
                   </div>
-                  <p className="mt-3 text-sm leading-7 text-[#111111]/60">{step.desc}</p>
+                  <p className="mt-3 text-sm leading-7 text-[#333333]/60">{step.desc}</p>
                 </div>
               </Reveal>
 

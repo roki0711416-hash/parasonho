@@ -4,7 +4,7 @@ const ja = {
   meta: {
     siteTitle: "Para Sonho｜ブラジルサッカー留学・海外サッカー挑戦サポート",
     siteDescription:
-      "Para Sonho（パラソーニョ）は、本場ブラジルでサッカー留学に挑戦する選手をサポートします。現地クラブ練習、生活サポート、通訳、チーム遠征まで対応。",
+      "Para Sonho（パラソーニョ）は、ブラジルの提携クラブでサッカーを続ける選手を支えます。練習の調整、生活、通訳、チーム遠征まで。運営は静岡県磐田市の個人事業、代表は松永ケビンです。費用は個別見積もりです。",
     titleTemplate: "%s｜Para Sonho / パラソーニョ",
   },
   common: {
@@ -19,13 +19,13 @@ const ja = {
     backToTop: "← TOPページへ戻る",
     contents: "CONTENTS",
     about: "ABOUT",
-    globalTagline: "GLOBAL FOOTBALL CHALLENGE",
+    globalTagline: "静岡県磐田市・ブラジルサッカー留学",
     mostPopular: "MOST POPULAR",
     nav: {
-      company: "会社概要",
+      company: "運営者",
       support: "サポート内容",
-      staff: "スタッフ紹介",
-      service: "サービス内容",
+      staff: "スタッフ",
+      service: "サービス",
       plans: "留学プラン",
       clubs: "提携クラブ",
       proTest: "プロテスト",
@@ -42,6 +42,8 @@ const ja = {
       brazilStudyFree: "ブラジル留学について無料相談する",
       floatingFree: "無料相談",
       lineId: "LINE ID：@593loohp",
+      materials: "資料を見る（PDF）",
+      materialsShort: "資料",
     },
     operator: {
       operatorLabel: "運営",
@@ -55,9 +57,9 @@ const ja = {
       copyright: "松永 ケビン（Para Sonho）",
     },
     consult: {
-      eyebrow: "CONTACT",
-      title: "まずは気軽にご相談ください",
-      lead: "相談だけでも大丈夫です。LINE、または下の簡単なフォームから、お名前・連絡先・希望期間・ご質問をお送りください。",
+      eyebrow: "相談",
+      title: "相談は無料です",
+      lead: "LINEか、下のフォームから送れます。お名前、メール、希望の期間、聞きたいことを書いてください。渡航を決めていなくても大丈夫です。",
       lineButton: "LINEで無料相談",
       formTitle: "相談フォーム",
       name: "お名前",
@@ -84,9 +86,9 @@ const ja = {
       cardCta: "詳しく相談する →",
     },
     pricing: {
-      eyebrow: "FEE",
-      title: "費用について",
-      lead: "金額は選手ごとに異なります。定価は掲載せず、ご希望を伺ったうえで内訳つきでご提示します。",
+      eyebrow: "費用",
+      title: "金額は、人によって違います",
+      lead: "定価は載せていません。滞在期間、受入れクラブ、滞在の形、渡航の時期と為替を聞いて、内訳つきでお見積もりします。",
       cardLabel: "費用",
       cardValue: "個別見積もり",
       cardNote: "内訳は、下の「費用について」でご案内しています。",
@@ -114,7 +116,7 @@ const ja = {
       challengeTitle2: "ここから始まる。",
       challengeLead: "年齢・レベルは問いません。まずは気軽に、あなたの挑戦を聞かせてください。",
       description:
-        "本場ブラジルを舞台に、サッカー留学・海外サッカー挑戦をサポート。現地クラブ練習・生活・通訳・遠征までワンストップで。",
+        "ブラジルの提携クラブでの練習、生活、通訳、チームの遠征を、静岡県磐田市から手配しています。",
       fieldAlt: "夕暮れのサッカー場",
     },
     ticker: {
@@ -210,24 +212,24 @@ const ja = {
       cardButton: "プロテストページを見る",
     },
     faq: {
-      eyebrow: "FAQ",
+      eyebrow: "質問",
       title: "よくある質問",
       items: [
         {
           q: "サッカー経験が浅くても参加できますか？",
-          a: "はい。現在のレベルや目標に合わせて、参加先やサポート内容をご提案します。大事なのは「挑戦したい」気持ちです。",
+          a: "参加できます。今のレベルと目標を聞いて、参加先とサポートの中身を提案します。",
         },
         {
           q: "未成年でも留学できますか？",
-          a: "可能です。保護者の方へ事前説明を行い、渡航前から現地生活まで丁寧にフォローします。",
+          a: "できます。保護者の方に事前の説明をして、渡航前から現地の生活までフォローします。",
         },
         {
           q: "ポルトガル語が話せなくても大丈夫ですか？",
-          a: "問題ありません。現地スタッフと連携し、サポートします。",
+          a: "大丈夫です。日本語とポルトガル語で対応できるスタッフが、練習と生活のやり取りを手伝います。",
         },
         {
           q: "まずは相談だけでも可能ですか？",
-          a: "もちろん可能です。無料相談で目的や不安をヒアリングし、最適な留学プランをご案内します。",
+          a: "可能です。行き先や期間が決まっていなくても、無料で話を聞きます。",
         },
         {
           q: "費用はどのように決まりますか？",
@@ -254,24 +256,22 @@ const ja = {
     metaTitle: "サービス内容｜ブラジルサッカー留学のサポート一覧",
     metaDescription:
       "Para Sonho（パラソーニョ）のサービス内容。ブラジルでのサッカー留学に必要な現地クラブ練習調整、生活サポート、通訳、送迎、緊急時対応までワンストップでご提供。",
-    heroEyebrow: "Support Service",
-    heroTitle1: "世界への挑戦を、",
-    heroTitle2: "現地サポートで支える。",
+    heroEyebrow: "サービス",
+    heroTitle1: "練習、生活、通訳を、",
+    heroTitle2: "現地でまとめて支えます。",
     heroLead:
-      "Para Sonhoでは、サッカー留学に必要な練習先調整・生活サポート・通訳・移動・緊急時対応まで、選手と保護者が安心して挑戦できる環境を整えます。",
-    mainEyebrow: "MAIN SERVICE",
-    mainTitle: "主要サービス",
-    mainLead: "選手に必要なサポートを、総合的にご提供します。",
-    flowEyebrow: "FLOW",
-    flowTitle: "サポートの流れ",
-    flowLead: "相談から帰国後まで、一連のサポートプロセスをご説明します。",
-    parentsEyebrow: "FOR PARENTS",
-    parentsTitle: "保護者の方にも安心していただけるサポート体制",
-    parentsLead:
-      "お子さんが海外で活動している間、保護者の皆様の不安を軽減するための体制を整えています。以下のサポートにより、遠く離れていても状況把握と緊急時対応が可能です。",
-    ctaTitle: "まずはお気軽にご相談ください。",
-    ctaLead:
-      "期間・レベル・目的に応じたプランを、無料でご提案いたします。LINEまたはフォームから、お気軽にお問い合わせください。",
+      "クラブの練習先、暮らしの立ち上げ、ポルトガル語、移動、急な相談まで。選手と保護者が、ブラジルで困ったときに連絡できる窓口です。",
+    mainEyebrow: "中身",
+    mainTitle: "頼めること",
+    mainLead: "次の四つを、サービスとして案内しています。料金への含め方は、お見積もりの内訳で示します。",
+    flowEyebrow: "順番",
+    flowTitle: "相談してから、現地、帰国まで",
+    flowLead: "最初の連絡で、渡航を決める必要はありません。",
+    parentsEyebrow: "保護者の方へ",
+    parentsTitle: "日本にいるご家族との連絡",
+    parentsLead: "お子さんがブラジルにいるあいだ、到着の連絡、滞在中の様子、急なときの連絡先を共有します。",
+    ctaTitle: "期間も行き先も、決まっていなくて大丈夫です。",
+    ctaLead: "希望の時期と、今のレベルを教えてください。LINEでも、フォームでも受けています。",
     services: [
       {
         title: "現地クラブ・練習先マッチング",
@@ -308,9 +308,9 @@ const ja = {
     metaTitle: "プロテスト（入団テスト）サポート｜ブラジルサッカー挑戦",
     metaDescription:
       "Para Sonho（パラソーニョ）のプロテストサポート。現地クラブの入団テスト（セレクション）からプロ契約まで、無料相談から契約交渉まで一貫して伴走します。",
-    heroEyebrow: "PRO TEST / SELECTION",
+    heroEyebrow: "プロテスト",
     heroTitle: "プロテスト（入団テスト）サポート",
-    heroSubtitle: "現地クラブの入団テストへ、本気の挑戦を。",
+    heroSubtitle: "現地クラブの入団テストに、帯同します。",
     heroLead:
       "プロ契約・上位カテゴリ昇格をめざす選手向け。無料相談からプロ契約まで、挑戦の流れを可視化し、一貫して伴走します。",
     heroCta: "プロテストについて相談する",
@@ -357,9 +357,9 @@ const ja = {
     metaTitle: "チーム遠征プログラム｜ブラジルサッカー遠征・交流試合",
     metaDescription:
       "Para Sonho（パラソーニョ）のチーム遠征プログラム。ジュニアから社会人クラブまで、ブラジル現地大会への参加・現地クラブとの交流試合・渡航サポートを一括でご提供します。",
-    heroEyebrow: "TEAM EXPEDITION",
-    heroTitle: "ブラジルチーム遠征プログラム",
-    heroSubtitle: "本場ブラジルで、チームとして世界を体感する。",
+    heroEyebrow: "チーム遠征",
+    heroTitle: "ブラジルチーム遠征",
+    heroSubtitle: "チームでの大会参加と、現地クラブとの交流を手配します。",
     heroLead:
       "Para Sonhoでは、小学生チームから社会人クラブまで、ブラジル現地大会への参加、現地クラブとの交流、宿泊先や現地移動の手配まで一括でサポートします。",
     heroCta: "LINEで遠征相談する",
@@ -380,16 +380,16 @@ const ja = {
     metaTitle: "提携クラブ紹介｜ブラジルサッカー留学の現地クラブ",
     metaDescription:
       "Para Sonho（パラソーニョ）の提携クラブ紹介。APAFUT、Academia de Futebol Paulo Mirandaなど、ブラジル現地クラブの特徴をわかりやすくご案内します。",
-    heroEyebrow: "PARTNER CLUBS",
-    heroTitle: "提携クラブ紹介",
+    heroEyebrow: "クラブ",
+    heroTitle: "提携クラブ",
     heroLead:
       "留学希望者が提携クラブの特徴を理解し、自分に合った環境を見つけられるよう、Para Sonhoがご案内する現地クラブをご紹介します。",
-    listEyebrow: "CLUBS",
+    listEyebrow: "一覧",
     listTitle: "提携クラブ一覧",
     listLead: "まずは気になるクラブの雰囲気や特徴をチェックし、詳細ページで環境を確認してみてください。",
-    detailEyebrow: "CLUB DETAIL",
+    detailEyebrow: "クラブ",
     backToList: "← 提携クラブ一覧へ戻る",
-    supportEyebrow: "PARA SONHO SUPPORT",
+    supportEyebrow: "サポート",
     supportTitle: "Para Sonhoのサポート紹介",
     supportLead: "提携クラブでの挑戦を、渡航前から現地滞在中まで一貫して支えます。",
     supports: [

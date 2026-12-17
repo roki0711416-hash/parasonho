@@ -32,17 +32,17 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ loc
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: "radial-gradient(circle at 1px 1px, #14213D 1px, transparent 0)",
+          backgroundImage: "radial-gradient(circle at 1px 1px, #0B4F9C 1px, transparent 0)",
           backgroundSize: "32px 32px",
         }}
       />
-      <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#F5B041]/8 blur-3xl" />
+      <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#D9A525]/8 blur-3xl" />
 
       <div className="relative flex w-full max-w-xl flex-col items-center">
         <span className="ps-eyebrow">GLOBAL FOOTBALL CHALLENGE</span>
 
         <h1 className="ps-heading mt-8 text-3xl sm:text-5xl">Coming Soon</h1>
-        <p className="mt-3 text-base font-bold tracking-wide text-[#F5B041] sm:text-lg">
+        <p className="mt-3 text-base font-bold tracking-wide text-[#D9A525] sm:text-lg">
           Para Sonho / パラソーニョ
         </p>
 
@@ -62,11 +62,11 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ loc
           >
             LINEで先行相談する
           </a>
-          <p className="text-xs text-[#111111]/45">LINE ID：@593loohp</p>
+          <p className="text-xs text-[#333333]/45">LINE ID：@593loohp</p>
         </div>
 
         <div className="mt-10">
-          <p className="ps-eyebrow text-[#111111]/35">FOLLOW US</p>
+          <p className="ps-eyebrow text-[#333333]/35">FOLLOW US</p>
           <div className="mt-4 flex items-center justify-center gap-4">
             {[
               { href: INSTAGRAM_URL, label: "Instagram" },
@@ -79,7 +79,7 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ loc
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-[#F8F9FB] text-[#14213D] transition hover:border-[#F5B041] hover:text-[#F5B041]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(20,33,61,0.12)] bg-[#F8F9FB] text-[#0B4F9C] transition hover:border-[#D9A525] hover:text-[#D9A525]"
               >
                 {label.charAt(0)}
               </a>
@@ -87,7 +87,7 @@ export default async function ComingSoonPage({ params }: { params: Promise<{ loc
           </div>
         </div>
 
-        <p className="mt-12 text-[10px] tracking-wide text-[#111111]/30">
+        <p className="mt-12 text-[10px] tracking-wide text-[#333333]/30">
           © {new Date().getFullYear()} {dict?.common.operator.copyright ?? "松永 ケビン（Para Sonho）"}
         </p>
       </div>

@@ -42,6 +42,8 @@ const en = {
       brazilStudyFree: "Get a free consultation about studying in Brazil",
       floatingFree: "Free consultation",
       lineId: "LINE ID：@593loohp",
+      materials: "Read the guide (PDF)",
+      materialsShort: "Guide",
     },
     operator: {
       operatorLabel: "Operator",

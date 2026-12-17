@@ -42,6 +42,8 @@ const ko = {
       brazilStudyFree: "브라질 유학에 대해 무료 상담하기",
       floatingFree: "무료 상담",
       lineId: "LINE ID：@593loohp",
+      materials: "자료 보기 (PDF)",
+      materialsShort: "자료",
     },
     operator: {
       operatorLabel: "운영",

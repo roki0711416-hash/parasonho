@@ -1,2 +1,2 @@
-export const HERO_IMAGE = "/images/ヒーロー画像.png";
-export const FIELD_IMAGE = "/images/75b4a5130_generated_599a3079.png";
+export const HERO_IMAGE = "/images/clubs/apafut/grass-field.jpg";
+export const FIELD_IMAGE = "/images/clubs/paulo-miranda/grass-field.jpg";

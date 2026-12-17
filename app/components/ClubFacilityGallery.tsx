@@ -33,7 +33,7 @@ export default function ClubFacilityGallery({ photos }: ClubFacilityGalleryProps
             priority
           />
         </div>
-        <p className="mt-3 text-sm font-semibold text-[#14213D]">{active.caption}</p>
+        <p className="mt-3 text-sm font-semibold text-[#0B4F9C]">{active.caption}</p>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 sm:overflow-x-auto sm:pb-1">
@@ -48,8 +48,8 @@ export default function ClubFacilityGallery({ photos }: ClubFacilityGalleryProps
               aria-pressed={selected}
               className={`relative aspect-[4/3] overflow-hidden rounded-xl transition sm:h-20 sm:w-28 sm:shrink-0 sm:aspect-auto ${
                 selected
-                  ? "ring-2 ring-[#F5B041] ring-offset-2"
-                  : "ring-1 ring-[rgba(20,33,61,0.08)] hover:ring-[#F5B041]/50"
+                  ? "ring-2 ring-[#D9A525] ring-offset-2"
+                  : "ring-1 ring-[rgba(20,33,61,0.08)] hover:ring-[#D9A525]/50"
               }`}
             >
               <Photo

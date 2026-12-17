@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Camera } from "lucide-react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import ConsultCtaButtons from "./ConsultCtaButtons";
 import PagePhotoSection from "./PagePhotoSection";
 import Reveal from "./Reveal";
 import ClubFacilityGallery from "./ClubFacilityGallery";
@@ -30,7 +29,6 @@ interface ClubDetailPageContentProps {
 export default function ClubDetailPageContent({ club }: ClubDetailPageContentProps) {
   const { locale, dict } = useI18n();
   const t = dict.clubs;
-  const c = dict.common;
   const lp = (path = "") => localePath(locale, path);
   const hasFacilityGallery = Boolean(club.facilityGallery?.length);
   const hasLifeVideo = Boolean(club.lifeVideo);
@@ -47,22 +45,22 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
 
       <main>
         <PagePhotoSection variant="hero" src={club.coverImage} alt={club.name} priority className="py-20 md:py-28">
-          <div className="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{t.detailEyebrow}</p>
-            <h1 className="ps-heading mt-6 text-3xl sm:text-5xl">{club.name}</h1>
-            <p className="mt-5 text-sm text-white/75 sm:text-base">
+            <h1 className="ps-heading mt-3">{club.name}</h1>
+            <p className="mt-4">
               {t.labels.location}：{club.location}
             </p>
-            <p className="mt-2 text-sm text-white/75 sm:text-base">
+            <p>
               {t.labels.ages}：{club.ages}
             </p>
             {club.instagram && (
-              <p className="mt-4">
+              <p className="mt-3">
                 <a
                   href={`https://www.instagram.com/${club.instagram}/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-white/80 transition hover:text-[#F5B041]"
+                  className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
                 >
                   <Camera className="h-4 w-4" />
                   @{club.instagram}
@@ -76,7 +74,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <Link
               href={lp("/clubs")}
-              className="text-sm font-semibold text-[#14213D]/60 transition hover:text-[#F5B041]"
+              className="text-sm font-semibold text-[#0B4F9C]/60 transition hover:text-[#D9A525]"
             >
               {t.backToList}
             </Link>
@@ -85,7 +83,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={club.logoImage} alt={`${club.name} logo`} className="h-12 w-12 object-contain" />
               ) : (
-                <span className="text-[10px] font-extrabold tracking-wide text-[#14213D]/45">LOGO</span>
+                <span className="text-[10px] font-extrabold tracking-wide text-[#0B4F9C]/45">LOGO</span>
               )}
             </div>
           </div>
@@ -96,7 +94,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
               .map((key) => (
                 <Reveal key={key}>
                   <article className="ps-card h-full p-6 sm:p-7 lg:col-span-2">
-                    <h2 className="text-lg font-extrabold text-[#14213D]">{t.sectionTitles[key]}</h2>
+                    <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles[key]}</h2>
                     <ClubSectionBody content={club.sections[key]} />
                   </article>
                 </Reveal>
@@ -106,7 +104,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
           {hasFacilityGallery && (
             <Reveal>
               <article className="ps-card mt-6 p-6 sm:p-8">
-                <h2 className="text-lg font-extrabold text-[#14213D]">{t.sectionTitles.facilities}</h2>
+                <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles.facilities}</h2>
                 <ClubSectionBody content={club.sections.facilities} className="max-w-3xl" />
                 <ClubFacilityGallery photos={club.facilityGallery!} />
                 {club.facilityVideo && (
@@ -122,7 +120,7 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
               .map((key, index) => (
                 <Reveal key={key} delay={index * 40}>
                   <article className="ps-card h-full p-6 sm:p-7">
-                    <h2 className="text-lg font-extrabold text-[#14213D]">{t.sectionTitles[key]}</h2>
+                    <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles[key]}</h2>
                     <ClubSectionBody content={club.sections[key]} />
                   </article>
                 </Reveal>
@@ -133,14 +131,14 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
             <>
               <Reveal>
                 <article className="ps-card mt-6 p-6 sm:p-8">
-                  <h2 className="text-lg font-extrabold text-[#14213D]">{t.sectionTitles.life}</h2>
+                  <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles.life}</h2>
                   <ClubSectionBody content={club.sections.life} className="max-w-3xl" />
                   <ClubYoutubeEmbed video={club.lifeVideo} className="mt-8" />
                 </article>
               </Reveal>
               <Reveal>
                 <article className="ps-card mt-6 p-6 sm:p-7">
-                  <h2 className="text-lg font-extrabold text-[#14213D]">{t.sectionTitles.location}</h2>
+                  <h2 className="text-lg font-extrabold text-[#0B4F9C]">{t.sectionTitles.location}</h2>
                   <ClubSectionBody content={club.sections.location} />
                 </article>
               </Reveal>
@@ -148,45 +146,26 @@ export default function ClubDetailPageContent({ club }: ClubDetailPageContentPro
           )}
         </section>
 
-        <section className="ps-section ps-container">
-          <p className="ps-eyebrow">{t.supportEyebrow}</p>
-          <h2 className="ps-heading mt-4">{t.supportTitle}</h2>
-          <p className="ps-lead mt-4 max-w-2xl text-sm sm:text-base">{t.supportLead}</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="ps-container py-10 sm:py-14">
+          <h2 className="text-2xl">{t.supportTitle}</h2>
+          <p className="mt-3 max-w-[36rem]">{t.supportLead}</p>
+          <div className="mt-6 max-w-[40rem] border-t border-[#d5e6dc]">
             {t.supports.map((item) => (
-              <div key={item.title} className="ps-card border-t-4 border-[#F5B041] p-6">
-                <h3 className="text-base font-extrabold text-[#14213D]">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#111111]/65">{item.description}</p>
+              <div key={item.title} className="border-b border-[#d5e6dc] py-4">
+                <h3 className="text-lg">{item.title}</h3>
+                <p className="mt-1">{item.description}</p>
               </div>
             ))}
           </div>
+          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={lp("/contact")} className="underline decoration-[#009C3B] underline-offset-4">
+              {t.labels.contact}
+            </Link>
+            <Link href={lp("/clubs")} className="underline decoration-[#009C3B] underline-offset-4">
+              {t.backToList}
+            </Link>
+          </p>
         </section>
-
-        <PagePhotoSection variant="cta" className="py-24">
-          <div className="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-            <h2 className="ps-heading text-2xl sm:text-3xl">{t.detailCtaTitle}</h2>
-            <p className="ps-lead mx-auto mt-4 max-w-xl text-sm sm:text-base">{t.detailCtaLead}</p>
-            <ConsultCtaButtons
-              variant="onDark"
-              align="center"
-              showLineId
-              lineLabel={t.labels.contact}
-              className="mx-auto mt-10 max-w-sm sm:max-w-none"
-            />
-            <p className="mt-6">
-              <Link
-                href={lp("/clubs")}
-                className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]"
-              >
-                {t.backToList}
-              </Link>
-              <span className="mx-3 text-white/30">/</span>
-              <Link href={lp()} className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]">
-                {c.backToTop}
-              </Link>
-            </p>
-          </div>
-        </PagePhotoSection>
       </main>
 
       <SiteFooter />

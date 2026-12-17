@@ -21,7 +21,7 @@ export default function TickerBar() {
 
   return (
     <div
-      className="ps-ticker border-y border-[rgba(10,61,44,0.12)] bg-[#0A3D2C]"
+      className="ps-ticker border-y border-[rgba(10,61,44,0.12)] bg-[#007A33]"
       aria-label={dict.common.ticker.aria}
     >
       <div className="ps-ticker-track">

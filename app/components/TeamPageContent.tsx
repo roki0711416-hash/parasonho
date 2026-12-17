@@ -19,17 +19,12 @@ export default function TeamPageContent() {
 
       <main>
         <PagePhotoSection variant="hero" className="py-20 md:py-32">
-          <div className="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+          <div className="max-w-3xl">
             <p className="ps-eyebrow">{t.heroEyebrow}</p>
-            <h1 className="ps-heading mt-6 text-3xl sm:text-5xl">{t.heroTitle}</h1>
-            <p className="mt-4 text-lg font-bold text-[#F5B041] sm:text-xl">{t.heroSubtitle}</p>
-            <p className="ps-lead mx-auto mt-5 max-w-2xl text-sm sm:text-base">{t.heroLead}</p>
-            <ConsultCtaButtons
-              variant="onDark"
-              align="center"
-              lineLabel={t.heroCta}
-              className="mx-auto mt-9 max-w-sm sm:max-w-none"
-            />
+            <h1 className="ps-heading mt-3">{t.heroTitle}</h1>
+            <p className="mt-3 text-lg">{t.heroSubtitle}</p>
+            <p className="ps-lead mt-3">{t.heroLead}</p>
+            <ConsultCtaButtons lineLabel={t.heroCta} className="mt-6" />
           </div>
         </PagePhotoSection>
 
@@ -38,17 +33,17 @@ export default function TeamPageContent() {
           <h2 className="ps-heading mt-4">{t.supportTitle}</h2>
           <p className="ps-lead mt-4 max-w-2xl text-sm sm:text-base">{t.supportLead}</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <article className="ps-card border-t-4 border-[#F5B041] p-6">
-              <h3 className="text-lg font-extrabold text-[#14213D]">{t.tournamentTitle}</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#111111]/70">
+            <article className="ps-card border-t-4 border-[#D9A525] p-6">
+              <h3 className="text-lg font-extrabold text-[#0B4F9C]">{t.tournamentTitle}</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#333333]/70">
                 {t.tournamentPoints.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
             </article>
-            <article className="ps-card border-t-4 border-[#F5B041] p-6">
-              <h3 className="text-lg font-extrabold text-[#14213D]">{t.travelTitle}</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#111111]/70">
+            <article className="ps-card border-t-4 border-[#D9A525] p-6">
+              <h3 className="text-lg font-extrabold text-[#0B4F9C]">{t.travelTitle}</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#333333]/70">
                 {t.travelPoints.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -65,9 +60,9 @@ export default function TeamPageContent() {
               {t.targets.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 rounded-2xl border border-[rgba(20,33,61,0.08)] bg-white px-5 py-4 text-sm font-semibold text-[#14213D]"
+                  className="flex items-center gap-3 rounded-2xl border border-[rgba(20,33,61,0.08)] bg-white px-5 py-4 text-sm font-semibold text-[#0B4F9C]"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F5B041]/15 text-xs font-extrabold text-[#C4842A]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D9A525]/15 text-xs font-extrabold text-[#C4842A]">
                     ✓
                   </span>
                   {item}
@@ -77,18 +72,15 @@ export default function TeamPageContent() {
           </div>
         </section>
 
-        <PagePhotoSection variant="cta" className="py-24">
-          <div className="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-            <h2 className="ps-heading text-2xl sm:text-3xl">{t.ctaTitle}</h2>
-            <p className="ps-lead mx-auto mt-4 max-w-xl text-sm sm:text-base">{t.ctaLead}</p>
-            <ConsultCtaButtons variant="onDark" align="center" showLineId className="mx-auto mt-10 max-w-sm sm:max-w-none" />
-            <p className="mt-6">
-              <Link href={localePath(locale, "")} className="text-sm text-white/60 underline underline-offset-4 hover:text-[#F5B041]">
-                {c.backToTop}
-              </Link>
-            </p>
-          </div>
-        </PagePhotoSection>
+        <section className="ps-container py-10">
+          <h2 className="text-2xl">{t.ctaTitle}</h2>
+          <p className="mt-3 max-w-[36rem]">{t.ctaLead}</p>
+          <p className="mt-4">
+            <Link href={localePath(locale, "/contact")} className="underline decoration-[#009C3B] underline-offset-4">
+              {c.nav.contact}
+            </Link>
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

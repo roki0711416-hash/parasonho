@@ -13,7 +13,7 @@ export default function ClubSectionBody({
   mapLabel = "Googleマップで見る",
 }: ClubSectionBodyProps) {
   if (typeof content === "string") {
-    return <p className={`mt-4 text-sm leading-7 text-[#111111]/70 ${className}`}>{content}</p>;
+    return <p className={`mt-4 text-sm leading-7 text-[#333333]/70 ${className}`}>{content}</p>;
   }
 
   const paragraphs = content.paragraphs ?? [];
@@ -22,13 +22,13 @@ export default function ClubSectionBody({
   return (
     <div className={`mt-4 space-y-4 ${className}`}>
       {paragraphs.map((paragraph, index) => (
-        <p key={index} className="text-sm leading-7 text-[#111111]/70">
+        <p key={index} className="text-sm leading-7 text-[#333333]/70">
           {paragraph}
         </p>
       ))}
 
       {addressLines.length > 0 && (
-        <address className="not-italic text-sm leading-7 text-[#111111]/70">
+        <address className="not-italic text-sm leading-7 text-[#333333]/70">
           {addressLines.map((line) => (
             <span key={line} className="block">
               {line}
@@ -38,7 +38,7 @@ export default function ClubSectionBody({
       )}
 
       {content.note && (
-        <p className="text-xs leading-6 text-[#111111]/45 sm:text-[13px]">{content.note}</p>
+        <p className="text-xs leading-6 text-[#333333]/45 sm:text-[13px]">{content.note}</p>
       )}
 
       {content.mapUrl && (
