@@ -23,8 +23,14 @@ export type HomeLpCopy = {
   whyLead: string;
   whyTitle: string;
   reasons: { title: string; heading: string; body: string }[];
+  stepsEyebrow: string;
   stepsTitle: string;
+  stepsLead: string;
   steps: { title: string; body: string }[];
+  hearingCta: string;
+  hearingBadge: string;
+  quoteNote: string;
+  stepsMore: string;
   staffTitle: string;
   staffLead: string;
   staff: { name: string; role: string; note: string }[];
@@ -98,13 +104,20 @@ const ja: HomeLpCopy = {
       body: "到着の連絡、滞在中の様子、急なときの連絡を共有します。",
     },
   ],
-  stepsTitle: "渡航までの4ステップ",
+  stepsEyebrow: "問い合わせ後の流れ",
+  stepsTitle: "問い合わせてから、渡航まで",
+  stepsLead: "LINE登録から現地サポートまで、5つのステップで進みます。",
   steps: [
-    { title: "相談", body: "LINEかフォーム。無料です。" },
-    { title: "提案", body: "期間とクラブを、一人ずつ出します。" },
-    { title: "現地", body: "練習と生活を、現地で支えます。" },
-    { title: "帰国", body: "戻ったあとも、相談できます。" },
+    { title: "LINE友だち追加・資料受け取り", body: "まずは気軽にLINE登録。案内PDFもすぐ見られます。" },
+    { title: "事前ヒアリング（約2分）", body: "年齢・ポジション・希望時期をシートで簡単に入力できます。" },
+    { title: "無料オンライン面談・個別見積もり", body: "ご本人・保護者の方と希望をすり合わせ、受け入れ先と個別プランをご提案します。" },
+    { title: "お申し込み・渡航準備", body: "申込手続き、航空券、保険、持ち物まで丁寧にサポートします。" },
+    { title: "渡航・現地サポート", body: "空港出迎え、滞在先、クラブ練習参加、保護者の方への定期連絡まで支えます。" },
   ],
+  hearingCta: "事前ヒアリングを書く（約2分）",
+  hearingBadge: "約2分",
+  quoteNote: "料金は時期・期間・受け入れクラブ等に応じて個別にお見積もりします。",
+  stepsMore: "この流れを詳しく見る",
   staffTitle: "スタッフ",
   staffLead: "代表は松永ケビンです。清水裕基は留学コーディネーター / サッカーサポートです。",
   staff: [
@@ -181,13 +194,23 @@ const en: HomeLpCopy = {
       body: "Arrival, updates during the stay, and a contact if something urgent happens.",
     },
   ],
-  stepsTitle: "Four steps",
+  stepsEyebrow: "After you get in touch",
+  stepsTitle: "From the first message to arrival",
+  stepsLead: "Five steps, from adding us on LINE to support in Brazil.",
   steps: [
-    { title: "Talk", body: "LINE or the form. It is free." },
-    { title: "Plan", body: "A length of stay and a club, for that player." },
-    { title: "In Brazil", body: "Training and daily life, with local staff." },
-    { title: "Home", body: "You can still ask us after you return." },
+    { title: "Add LINE and open the guide", body: "Start by adding the official LINE. The guide PDF is ready to read." },
+    { title: "Hearing sheet (about 2 minutes)", body: "Age, position, and timing — a few taps on the sheet." },
+    {
+      title: "Free online meeting and an individual quote",
+      body: "We align with the player and parents, then suggest a host club and a personal plan.",
+    },
+    { title: "Application and travel prep", body: "We help with the application, flights, insurance, and what to pack." },
+    { title: "Travel and support in Brazil", body: "Airport pickup, housing, club training, and regular updates for parents." },
   ],
+  hearingCta: "Fill in the hearing sheet (about 2 min)",
+  hearingBadge: "About 2 min",
+  quoteNote: "Fees are quoted individually, depending on the timing, length of stay, and host club.",
+  stepsMore: "Read this flow",
   staffTitle: "Staff",
   staffLead: "Kevin Matsunaga is the representative. Hiroki Shimizu is the study coordinator and football support.",
   staff: [
@@ -264,13 +287,23 @@ const pt: HomeLpCopy = {
       body: "Avisamos a chegada, como vai a estadia e o contato se algo urgente acontecer.",
     },
   ],
-  stepsTitle: "4 passos até a viagem",
+  stepsEyebrow: "Depois do contato",
+  stepsTitle: "Do primeiro contato até a viagem",
+  stepsLead: "Cinco passos, do LINE até o suporte no Brasil.",
   steps: [
-    { title: "Conversa", body: "Pelo LINE ou pelo formulário. É grátis." },
-    { title: "Proposta", body: "Período e clube, um plano para cada jogador." },
-    { title: "No Brasil", body: "Treino e vida, com a equipe no local." },
-    { title: "Volta", body: "Depois de voltar, ainda dá para consultar." },
+    { title: "Adicionar o LINE e receber o material", body: "Comece com um cadastro simples no LINE. O PDF de apresentação já pode ser aberto." },
+    { title: "Questionário prévio (cerca de 2 minutos)", body: "Idade, posição e período — em poucos toques na ficha." },
+    {
+      title: "Reunião online gratuita e orçamento individual",
+      body: "Alinhamos com o jogador e a família e propomos o clube e um plano individual.",
+    },
+    { title: "Inscrição e preparação da viagem", body: "Acompanhamos a inscrição, a passagem, o seguro e a bagagem." },
+    { title: "Viagem e suporte local", body: "Recepção no aeroporto, hospedagem, treino no clube e contato regular com a família." },
   ],
+  hearingCta: "Preencher o questionário (cerca de 2 min)",
+  hearingBadge: "Cerca de 2 min",
+  quoteNote: "O valor é um orçamento individual, conforme a época, o período e o clube de acolhida.",
+  stepsMore: "Ver este fluxo",
   staffTitle: "Equipe",
   staffLead: "O representante é Kevin Matsunaga. Hiroki Shimizu é coordenador de intercâmbio e apoio no futebol.",
   staff: [

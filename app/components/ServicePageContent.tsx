@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import PageShell from "./PageShell";
+import { hearingNavLabel } from "../lib/hearing";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
 
@@ -30,6 +31,9 @@ export default function ServicePageContent() {
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
         <Link href={lp("/flow")} className="underline decoration-[#009C3B] underline-offset-4">
           {locale === "ja" ? "流れ" : dict.common.nav.plans}
+        </Link>
+        <Link href={lp("/hearing")} className="underline decoration-[#009C3B] underline-offset-4">
+          {hearingNavLabel(locale)}
         </Link>
         <Link href={lp("/pricing")} className="underline decoration-[#009C3B] underline-offset-4">
           {dict.common.fees}

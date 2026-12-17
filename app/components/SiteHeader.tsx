@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { CLUBS_PUBLISHED } from "../lib/clubs";
 import { LINE_URL } from "../lib/contact";
+import { hearingNavLabel } from "../lib/hearing";
 import { GUIDE_PDF_PATH } from "../lib/site";
 import { useI18n } from "../lib/i18n/I18nProvider";
 import { localePath } from "../lib/i18n/locale-path";
@@ -19,6 +20,7 @@ export default function SiteHeader() {
   const links = [
     { href: lp("/service"), label: ja ? "サービス内容" : t.nav.service },
     { href: lp("/flow"), label: ja ? "流れ" : t.nav.plans },
+    { href: lp("/hearing"), label: hearingNavLabel(locale) },
     { href: lp("/about/staff"), label: ja ? "スタッフ" : t.nav.staff },
     { href: lp("/pricing"), label: t.fees },
     { href: lp("/faq"), label: ja ? "よくある質問" : t.nav.faq },

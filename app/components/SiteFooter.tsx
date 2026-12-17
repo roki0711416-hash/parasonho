@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CLUBS_PUBLISHED } from "../lib/clubs";
 import { LINE_URL } from "../lib/contact";
+import { hearingNavLabel } from "../lib/hearing";
 import { partnerIds, partnerLinks } from "../lib/partners";
 import { GUIDE_PDF_PATH } from "../lib/site";
 import { useI18n } from "../lib/i18n/I18nProvider";
@@ -18,6 +19,7 @@ export default function SiteFooter() {
   const links = [
     { href: lp("/service"), label: ja ? "サービス内容" : t.nav.service },
     { href: lp("/flow"), label: ja ? "流れ" : t.nav.plans },
+    { href: lp("/hearing"), label: hearingNavLabel(locale) },
     { href: lp("/about/staff"), label: t.nav.staff },
     { href: lp("/pricing"), label: t.fees },
     { href: lp("/faq"), label: t.nav.faq },

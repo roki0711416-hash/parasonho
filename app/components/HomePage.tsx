@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
+import InquiryFlow from "./InquiryFlow";
 import LineIcon from "./LineIcon";
 import { LINE_URL } from "../lib/contact";
 import { clubs } from "../lib/clubs";
@@ -235,23 +236,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-[#F2FBF5] px-4 py-14">
+        <section id="flow" className="scroll-mt-16 bg-[#F2FBF5] px-4 py-14">
           <div className="mx-auto max-w-5xl">
-            <h2 className="text-center text-2xl">{t.stepsTitle}</h2>
-            <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {t.steps.map((step, index) => (
-                <li key={step.title} className="rounded-2xl bg-white p-4 shadow-sm">
-                  <p className="ps-num text-3xl font-extrabold text-[#009C3B]">{index + 1}</p>
-                  <h3 className="mt-1 text-lg">{step.title}</h3>
-                  <p className="mt-1 text-sm">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-4 text-center">
-              <Link href={lp("/flow")} className="font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
-                {t.more}
-              </Link>
-            </p>
+            <InquiryFlow
+              eyebrow={t.stepsEyebrow}
+              title={t.stepsTitle}
+              lead={t.stepsLead}
+              steps={t.steps}
+              hearingCta={t.hearingCta}
+              hearingBadge={t.hearingBadge}
+              quoteNote={t.quoteNote}
+              moreHref={lp("/flow")}
+              moreLabel={t.stepsMore}
+            />
           </div>
         </section>
 
