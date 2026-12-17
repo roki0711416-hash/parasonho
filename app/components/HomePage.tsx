@@ -14,6 +14,7 @@ import { useI18n } from "../lib/i18n/I18nProvider";
 import { homeLp } from "../lib/i18n/home-lp";
 import { localePath } from "../lib/i18n/locale-path";
 import { presentClub } from "../lib/clubs-locale";
+import StaffShowcase from "./StaffShowcase";
 
 const REASONS = [
   {
@@ -251,33 +252,14 @@ export default function HomePage() {
                 {t.more}
               </Link>
             </p>
+          </div>
+        </section>
 
-            <h2 className="mt-12 text-center text-2xl">{t.staffTitle}</h2>
-            <p className="mx-auto mt-2 max-w-xl text-center">{t.staffLead}</p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {t.staff.map((person, index) => {
-                const photo = index === 0 ? homeMedia.staff.kevin : homeMedia.staff.hiroki;
-                return (
-                <li key={person.name} className="grid grid-cols-[5.5rem_1fr] gap-4 rounded-2xl bg-white p-4">
-                  <div className="relative h-24 overflow-hidden rounded-xl bg-[#e7f3ec]">
-                    <Image src={photo.src} alt="" fill sizes="96px" className={`object-cover ${index === 0 ? "object-top" : photo.className}`} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg">{person.name}</h3>
-                    <p className="text-sm font-bold text-[#007A33]">{person.role}</p>
-                    <p className="mt-1 text-sm">{person.note}</p>
-                  </div>
-                </li>
-                );
-              })}
-            </ul>
-            <p className="mt-4 text-center">
-              <Link href={lp("/about/staff")} className="font-bold text-[#007A33] underline decoration-[#FFDF00] underline-offset-4">
-                {t.more}
-              </Link>
-            </p>
+        <StaffShowcase />
 
-            <h2 className="mt-12 text-center text-2xl">{t.clubsTitle}</h2>
+        <section className="bg-[#F2FBF5] px-4 py-14">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-center text-2xl">{t.clubsTitle}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {clubs.map((club) => {
                 const shown = presentClub(club, locale);
