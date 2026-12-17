@@ -38,9 +38,9 @@ export default async function AboutIndex({ params }: { params: Promise<{ locale:
       <p className="mt-4">
         ブラジルの提携クラブでサッカーを続ける選手と、その家族のための窓口です。運営は静岡県磐田市の個人事業、代表は松永ケビンです。
       </p>
-      <ul className="mt-8 border-t border-[#d9d1c3]">
+      <ul className="mt-8 border-t border-[#d5e6dc]">
         {sections.map((s) => (
-          <li key={s.href} className="border-b border-[#d9d1c3]">
+          <li key={s.href} className="border-b border-[#d5e6dc]">
             <Link href={s.href} className="flex min-h-14 items-center text-lg">
               {s.label}
             </Link>

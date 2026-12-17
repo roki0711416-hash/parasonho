@@ -19,7 +19,7 @@ type HomeHeroProps = {
 export default function HomeHero({ hero, lineUrl, lineLabel, formHref, guideHref, guideLabel }: HomeHeroProps) {
   return (
     <section>
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1b3d2f] sm:aspect-[2.35/1] sm:max-h-[32rem]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#009C3B] sm:aspect-[2.35/1] sm:max-h-[32rem]">
         <Image
           src={homeMedia.hero.src}
           alt={hero.imageAlt}
@@ -30,7 +30,7 @@ export default function HomeHero({ hero, lineUrl, lineLabel, formHref, guideHref
         />
       </div>
       <div className="ps-container py-8 sm:py-12">
-        <p className="text-sm text-[#5c564c]">{hero.eyebrow}</p>
+        <p className="text-sm text-[#5c6560]">{hero.eyebrow}</p>
         <h1 className="mt-3 text-[1.7rem] leading-[1.45] sm:text-[2.6rem] lg:text-[3.15rem]">
           {hero.titleLines.map((line) => (
             <span key={line} className="block">

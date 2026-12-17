@@ -39,8 +39,8 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
         aria-label={dict.common.selectLanguage}
         className={
           compact
-            ? "inline-flex h-11 min-w-11 items-center justify-center border border-[#1c1915] text-[#1c1915]"
-            : "inline-flex min-h-11 items-center gap-1.5 border border-[#1c1915] px-3 text-sm text-[#1c1915]"
+            ? "inline-flex h-11 min-w-11 items-center justify-center border border-[#333333] text-[#333333]"
+            : "inline-flex min-h-11 items-center gap-1.5 border border-[#333333] px-3 text-sm text-[#333333]"
         }
       >
         <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -59,7 +59,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
                 type="button"
                 onClick={() => selectLanguage(code)}
                 className={`flex w-full px-4 py-2.5 text-left text-sm transition hover:bg-[#F4F6F5] ${
-                  code === locale ? "font-bold text-[#0A3D2C]" : "text-[#111111]/75"
+                  code === locale ? "font-bold text-[#007A33]" : "text-[#333333]/75"
                 }`}
               >
                 {localeNames[code]}

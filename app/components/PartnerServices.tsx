@@ -17,8 +17,8 @@ function PartnerCard({
 }) {
   const meta = partnerLinks[id];
   const item = copy[id];
-  const titleColor = tone === "home" ? "text-[#0A3D2C]" : "text-[#14213D]";
-  const bodyColor = tone === "home" ? "text-[#1C2B24]" : "text-[#111111]/70";
+  const titleColor = tone === "home" ? "text-[#007A33]" : "text-[#0B4F9C]";
+  const bodyColor = tone === "home" ? "text-[#1C2B24]" : "text-[#333333]/70";
   const kindColor = tone === "home" ? "text-[#7A5A10]" : "text-[#C4842A]";
 
   return (
@@ -40,7 +40,7 @@ function PartnerCard({
       <div className="flex min-w-0 flex-1 flex-col">
         <p className={`text-xs font-bold tracking-[0.14em] ${kindColor}`}>{item.kind}</p>
         {item.reading ? (
-          <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-[#111111]/45">{item.reading}</p>
+          <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-[#333333]/45">{item.reading}</p>
         ) : null}
         <h3 className={`text-base font-extrabold leading-snug sm:text-lg ${titleColor} ${item.reading ? "mt-0.5" : "mt-1"}`}>
           {item.name}
@@ -89,7 +89,7 @@ export default function PartnerServices({
             <p className="text-xs font-bold tracking-[0.22em] text-[#7A5A10]">{copy.eyebrow}</p>
             <h2
               id="partner-services-title"
-              className="mt-2 text-[clamp(1.7rem,4.4vw,2.55rem)] font-extrabold leading-[1.15] tracking-tight text-[#0A3D2C]"
+              className="mt-2 text-[clamp(1.7rem,4.4vw,2.55rem)] font-extrabold leading-[1.15] tracking-tight text-[#007A33]"
             >
               {copy.title}
             </h2>
@@ -107,11 +107,11 @@ export default function PartnerServices({
   return (
     <section aria-labelledby="partner-services-title" className="mt-12 border-t border-[rgba(20,33,61,0.08)] pt-10">
       <p className="text-[10px] font-bold tracking-[0.22em] text-[#C4842A]">{copy.eyebrow}</p>
-      <h2 id="partner-services-title" className="mt-2 text-xl font-extrabold text-[#14213D] sm:text-2xl">
+      <h2 id="partner-services-title" className="mt-2 text-xl font-extrabold text-[#0B4F9C] sm:text-2xl">
         {copy.title}
       </h2>
       <p className="ps-lead mt-3 text-sm sm:text-base">{copy.lead}</p>
-      {showLanguageNote ? <p className="mt-2 text-xs leading-6 text-[#111111]/55">{copy.japaneseSiteNote}</p> : null}
+      {showLanguageNote ? <p className="mt-2 text-xs leading-6 text-[#333333]/55">{copy.japaneseSiteNote}</p> : null}
       {cards}
     </section>
   );

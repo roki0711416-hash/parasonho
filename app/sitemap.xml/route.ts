@@ -9,6 +9,7 @@ const routes: Array<{ path: string; priority: string; changeFrequency: string }>
   { path: "/pricing", priority: "0.8", changeFrequency: "monthly" },
   { path: "/faq", priority: "0.8", changeFrequency: "monthly" },
   { path: "/contact", priority: "0.8", changeFrequency: "monthly" },
+  { path: "/privacy", priority: "0.3", changeFrequency: "yearly" },
   { path: "/clubs", priority: "0.9", changeFrequency: "monthly" },
   { path: "/clubs/apafut", priority: "0.8", changeFrequency: "monthly" },
   { path: "/clubs/academia-paulo-miranda", priority: "0.8", changeFrequency: "monthly" },

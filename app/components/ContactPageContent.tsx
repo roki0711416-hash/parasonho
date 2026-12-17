@@ -20,22 +20,22 @@ export default function ContactPageContent() {
             alt={locale === "ja" ? "公式LINEのQRコード" : "Official LINE QR code"}
             width={160}
             height={160}
-            className="h-40 w-40 border border-[#d9d1c3] bg-white p-1"
+            className="h-40 w-40 border border-[#d5e6dc] bg-white p-1"
           />
           <p className="mt-3">
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-[#c8962e] underline-offset-4">
+            <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-[#009C3B] underline-offset-4">
               {consult.lineButton}
             </a>
           </p>
-          <p className="mt-1 text-sm text-[#5c564c]">{dict.common.cta.lineId}</p>
+          <p className="mt-1 text-sm text-[#5c6560]">{dict.common.cta.lineId}</p>
         </div>
         <div>
           <ContactForm />
-          <div className="mt-8 border-t border-[#d9d1c3] pt-6">
+          <div className="mt-8 border-t border-[#d5e6dc] pt-6">
             <h2 className="text-xl">{consult.applyTitle}</h2>
             <p className="mt-2 max-w-[36rem]">{consult.applyLead}</p>
             <p className="mt-3">
-              <a href={GFORM_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-[#c8962e] underline-offset-4">
+              <a href={GFORM_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-[#009C3B] underline-offset-4">
                 {consult.applyButton}
               </a>
             </p>

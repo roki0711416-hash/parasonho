@@ -57,7 +57,7 @@ export default function ProTestPageContent() {
               <div className="ps-card mt-12 overflow-hidden">
                 <div className="grid gap-8 p-8 sm:p-10 lg:grid-cols-2 lg:gap-12">
                   <div className="flex flex-col justify-center">
-                    <h3 className="text-2xl font-black leading-snug text-[#14213D] sm:text-3xl">
+                    <h3 className="text-2xl font-black leading-snug text-[#0B4F9C] sm:text-3xl">
                       {p.cardTitle1}
                       <br />
                       <span className="ps-gold-text">{p.cardTitle2}</span>
@@ -65,15 +65,15 @@ export default function ProTestPageContent() {
                     <p className="ps-lead mt-4 text-sm sm:text-base">{p.cardLead}</p>
                     <div className="mt-6 flex flex-wrap gap-3">
                       <div className="rounded-2xl border border-[rgba(20,33,61,0.08)] bg-[#F8F9FB] px-5 py-4">
-                        <p className="text-[10px] font-bold tracking-[0.15em] text-[#F5B041]">{p.periodLabel}</p>
-                        <p className="mt-1 text-base font-bold text-[#14213D]">{p.periodValue}</p>
+                        <p className="text-[10px] font-bold tracking-[0.15em] text-[#D9A525]">{p.periodLabel}</p>
+                        <p className="mt-1 text-base font-bold text-[#0B4F9C]">{p.periodValue}</p>
                       </div>
                       <div className="rounded-2xl border border-[rgba(20,33,61,0.08)] bg-[#F8F9FB] px-5 py-4">
-                        <p className="text-[10px] font-bold tracking-[0.15em] text-[#F5B041]">{p.clubsLabel}</p>
-                        <p className="mt-1 text-base font-bold text-[#14213D]">{p.clubsValue}</p>
+                        <p className="text-[10px] font-bold tracking-[0.15em] text-[#D9A525]">{p.clubsLabel}</p>
+                        <p className="mt-1 text-base font-bold text-[#0B4F9C]">{p.clubsValue}</p>
                       </div>
                     </div>
-                    <p className="mt-4 text-xs leading-6 text-[#111111]/50">{p.note}</p>
+                    <p className="mt-4 text-xs leading-6 text-[#333333]/50">{p.note}</p>
                   </div>
 
                   <div className="flex flex-col gap-4">
@@ -83,8 +83,8 @@ export default function ProTestPageContent() {
                           key={point}
                           className="flex items-start gap-3 rounded-2xl border border-[rgba(20,33,61,0.08)] bg-[#F8F9FB] px-5 py-4"
                         >
-                          <span className="mt-1.5 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#F5B041]" />
-                          <span className="leading-6 text-[#111111]/80">{point}</span>
+                          <span className="mt-1.5 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#D9A525]" />
+                          <span className="leading-6 text-[#333333]/80">{point}</span>
                         </li>
                       ))}
                     </ul>
@@ -103,7 +103,7 @@ export default function ProTestPageContent() {
           </h2>
           <p className="mt-3 max-w-[36rem]">{p.contactLead}</p>
           <p className="mt-4">
-            <Link href={localePath(locale, "/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+            <Link href={localePath(locale, "/contact")} className="underline decoration-[#009C3B] underline-offset-4">
               {c.nav.contact}
             </Link>
           </p>

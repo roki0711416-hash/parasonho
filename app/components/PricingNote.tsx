@@ -12,7 +12,7 @@ export default function PricingNote({ hideIntro = false }: { hideIntro?: boolean
     <div className="max-w-[40rem]">
       {hideIntro ? null : (
         <>
-          <p className="text-sm text-[#5c564c]">{pricing.eyebrow}</p>
+          <p className="text-sm text-[#5c6560]">{pricing.eyebrow}</p>
           <h2 className="mt-2 text-[clamp(1.65rem,3.4vw,2.4rem)]">{pricing.title}</h2>
           <p className="mt-3">{pricing.lead}</p>
         </>
@@ -51,7 +51,7 @@ export default function PricingNote({ hideIntro = false }: { hideIntro?: boolean
 
       <p className="mt-8 font-bold">{pricing.offer}</p>
       <p className="mt-4">
-        <Link href={localePath(locale, "/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+        <Link href={localePath(locale, "/contact")} className="underline decoration-[#009C3B] underline-offset-4">
           {pricing.cta}
         </Link>
       </p>

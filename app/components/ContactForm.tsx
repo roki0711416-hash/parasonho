@@ -42,17 +42,17 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "min-h-12 w-full border border-[#d9d1c3] bg-white px-3 py-3 text-base text-[#1c1915] placeholder:text-[#5c564c] focus:border-[#1b3d2f] focus:outline-none";
-  const labelClass = "mb-2 block text-sm font-semibold text-[#0A3D2C]";
+    "min-h-12 w-full border border-[#d5e6dc] bg-white px-3 py-3 text-base text-[#333333] placeholder:text-[#5c6560] focus:border-[#009C3B] focus:outline-none";
+  const labelClass = "mb-2 block text-sm font-semibold text-[#007A33]";
   const requiredBadge = (
-    <span className="ml-1 rounded bg-[#0A3D2C] px-1.5 py-0.5 align-middle text-[10px] font-bold text-white">
+    <span className="ml-1 rounded bg-[#007A33] px-1.5 py-0.5 align-middle text-[10px] font-bold text-white">
       {consult.required}
     </span>
   );
 
   return (
-    <form onSubmit={handleSubmit} className="border border-[#d9d1c3] bg-[#fbf8f2] p-5 sm:p-8" noValidate>
-      <h3 className="text-lg font-black text-[#0A3D2C]">{consult.formTitle}</h3>
+    <form onSubmit={handleSubmit} className="border border-[#d5e6dc] bg-[#ffffff] p-5 sm:p-8" noValidate>
+      <h3 className="text-lg font-black text-[#007A33]">{consult.formTitle}</h3>
       <div className="mt-5 grid gap-5">
         <div>
           <label className={labelClass} htmlFor="consult-name">
@@ -104,7 +104,7 @@ export default function ContactForm() {
         <button type="submit" className="ps-btn-line w-full sm:w-auto sm:min-w-[240px]">
           {consult.submit}
         </button>
-        <p className="text-xs leading-6 text-[#111111]/55">{status === "opened" ? consult.opened : consult.note}</p>
+        <p className="text-xs leading-6 text-[#333333]/55">{status === "opened" ? consult.opened : consult.note}</p>
       </div>
     </form>
   );

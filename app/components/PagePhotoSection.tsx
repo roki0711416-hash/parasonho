@@ -34,8 +34,8 @@ export default function PagePhotoSection({
 
   if (variant === "hero") {
     return (
-      <section className="border-b border-[#d9d1c3]">
-        <div className="relative aspect-[16/9] max-h-80 w-full overflow-hidden bg-[#1b3d2f] sm:aspect-[2.4/1] sm:max-h-[26rem]">
+      <section className="border-b border-[#d5e6dc]">
+        <div className="relative aspect-[16/9] max-h-80 w-full overflow-hidden bg-[#009C3B] sm:aspect-[2.4/1] sm:max-h-[26rem]">
           <Photo
             src={src ?? image.src}
             alt={alt ?? image.alt}

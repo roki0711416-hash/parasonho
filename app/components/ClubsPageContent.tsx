@@ -17,8 +17,8 @@ export default function ClubsPageContent() {
     <div className="ps-page min-h-screen">
       <SiteHeader />
       <main className="ps-container py-10 sm:py-16">
-        <p className="text-sm text-[#5c564c]">
-          <Link href={lp()} className="underline decoration-[#c8962e] underline-offset-4">
+        <p className="text-sm text-[#5c6560]">
+          <Link href={lp()} className="underline decoration-[#009C3B] underline-offset-4">
             {dict.common.home}
           </Link>
         </p>
@@ -28,7 +28,7 @@ export default function ClubsPageContent() {
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           {clubs.map((club) => (
             <article key={club.slug}>
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1b3d2f]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#009C3B]">
                 <Photo src={club.coverImage} alt={club.name} sizes="(max-width: 1024px) 100vw, 50vw" className="h-full w-full" />
               </div>
               <h2 className="mt-4 text-2xl">{club.name}</h2>
@@ -43,7 +43,7 @@ export default function ClubsPageContent() {
                     href={`https://www.instagram.com/${club.instagram}/`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-[#c8962e] underline-offset-4"
+                    className="underline decoration-[#009C3B] underline-offset-4"
                   >
                     @{club.instagram}
                   </a>
@@ -55,7 +55,7 @@ export default function ClubsPageContent() {
                 ))}
               </ul>
               <p className="mt-4">
-                <Link href={lp(`/clubs/${club.slug}`)} className="underline decoration-[#c8962e] underline-offset-4">
+                <Link href={lp(`/clubs/${club.slug}`)} className="underline decoration-[#009C3B] underline-offset-4">
                   {t.labels.viewDetail}
                 </Link>
               </p>

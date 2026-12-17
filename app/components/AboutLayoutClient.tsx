@@ -13,8 +13,8 @@ export default function AboutLayoutClient({ children }: { children: React.ReactN
     <div className="ps-page min-h-screen">
       <SiteHeader />
       <main className="ps-container py-10 sm:py-16">
-        <p className="text-sm text-[#5c564c]">
-          <Link href={localePath(locale, "")} className="underline decoration-[#c8962e] underline-offset-4">
+        <p className="text-sm text-[#5c6560]">
+          <Link href={localePath(locale, "")} className="underline decoration-[#009C3B] underline-offset-4">
             {dict.common.home}
           </Link>
         </p>

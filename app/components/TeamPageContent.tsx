@@ -33,17 +33,17 @@ export default function TeamPageContent() {
           <h2 className="ps-heading mt-4">{t.supportTitle}</h2>
           <p className="ps-lead mt-4 max-w-2xl text-sm sm:text-base">{t.supportLead}</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <article className="ps-card border-t-4 border-[#F5B041] p-6">
-              <h3 className="text-lg font-extrabold text-[#14213D]">{t.tournamentTitle}</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#111111]/70">
+            <article className="ps-card border-t-4 border-[#D9A525] p-6">
+              <h3 className="text-lg font-extrabold text-[#0B4F9C]">{t.tournamentTitle}</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#333333]/70">
                 {t.tournamentPoints.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
             </article>
-            <article className="ps-card border-t-4 border-[#F5B041] p-6">
-              <h3 className="text-lg font-extrabold text-[#14213D]">{t.travelTitle}</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#111111]/70">
+            <article className="ps-card border-t-4 border-[#D9A525] p-6">
+              <h3 className="text-lg font-extrabold text-[#0B4F9C]">{t.travelTitle}</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-7 text-[#333333]/70">
                 {t.travelPoints.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -60,9 +60,9 @@ export default function TeamPageContent() {
               {t.targets.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 rounded-2xl border border-[rgba(20,33,61,0.08)] bg-white px-5 py-4 text-sm font-semibold text-[#14213D]"
+                  className="flex items-center gap-3 rounded-2xl border border-[rgba(20,33,61,0.08)] bg-white px-5 py-4 text-sm font-semibold text-[#0B4F9C]"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F5B041]/15 text-xs font-extrabold text-[#C4842A]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D9A525]/15 text-xs font-extrabold text-[#C4842A]">
                     ✓
                   </span>
                   {item}
@@ -76,7 +76,7 @@ export default function TeamPageContent() {
           <h2 className="text-2xl">{t.ctaTitle}</h2>
           <p className="mt-3 max-w-[36rem]">{t.ctaLead}</p>
           <p className="mt-4">
-            <Link href={localePath(locale, "/contact")} className="underline decoration-[#c8962e] underline-offset-4">
+            <Link href={localePath(locale, "/contact")} className="underline decoration-[#009C3B] underline-offset-4">
               {c.nav.contact}
             </Link>
           </p>

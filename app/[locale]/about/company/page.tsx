@@ -38,13 +38,13 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
       <h1 className="text-[clamp(1.85rem,4vw,2.6rem)]">{company.title}</h1>
       <p className="mt-4">{company.lead}</p>
 
-      <dl className="mt-8 border-t border-[#d9d1c3]">
+      <dl className="mt-8 border-t border-[#d5e6dc]">
         {rows.map(([label, value, kind]) => (
-          <div key={label} className="grid grid-cols-1 gap-1 border-b border-[#d9d1c3] py-4 sm:grid-cols-[9rem_1fr]">
-            <dt className="text-[#5c564c]">{label}</dt>
+          <div key={label} className="grid grid-cols-1 gap-1 border-b border-[#d5e6dc] py-4 sm:grid-cols-[9rem_1fr]">
+            <dt className="text-[#5c6560]">{label}</dt>
             <dd>
               {kind === "email" ? (
-                <a href={`mailto:${value}`} className="underline decoration-[#c8962e] underline-offset-4">
+                <a href={`mailto:${value}`} className="underline decoration-[#009C3B] underline-offset-4">
                   {value}
                 </a>
               ) : (

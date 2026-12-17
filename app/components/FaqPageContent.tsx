@@ -9,15 +9,15 @@ export default function FaqPageContent() {
 
   return (
     <PageShell title={locale === "ja" ? "よくある質問" : faq.title}>
-      <div className="border-t border-[#d9d1c3]">
+      <div className="border-t border-[#d5e6dc]">
         {faq.items.map((item) => (
-          <details key={item.q} className="group border-b border-[#d9d1c3] py-4">
+          <details key={item.q} className="group border-b border-[#d5e6dc] py-4">
             <summary className="relative cursor-pointer pr-8 text-lg">
               {item.q}
-              <span aria-hidden="true" className="absolute right-0 top-0 text-[#5c564c] group-open:hidden">
+              <span aria-hidden="true" className="absolute right-0 top-0 text-[#5c6560] group-open:hidden">
                 ＋
               </span>
-              <span aria-hidden="true" className="absolute right-0 top-0 hidden text-[#5c564c] group-open:inline">
+              <span aria-hidden="true" className="absolute right-0 top-0 hidden text-[#5c6560] group-open:inline">
                 −
               </span>
             </summary>

@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
-import { Shippori_Mincho, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Noto_Sans_JP, Roboto } from "next/font/google";
 import { OG_IMAGE, SITE_URL } from "./lib/site";
 import "./globals.css";
 
-const display = Shippori_Mincho({
-  variable: "--font-display",
+const sans = Noto_Sans_JP({
+  variable: "--font-sans-jp",
   subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  fallback: ["Hiragino Mincho ProN", "Yu Mincho", "serif"],
-});
-
-const body = Zen_Kaku_Gothic_New({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "800"],
   display: "swap",
   preload: false,
   adjustFontFallback: false,
   fallback: ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "sans-serif"],
+});
+
+const roboto = Roboto({
+  variable: "--font-num",
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -93,7 +91,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className={`${display.variable} ${body.variable} h-full`}>
+    <html lang="ja" className={`${sans.variable} ${roboto.variable} h-full`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

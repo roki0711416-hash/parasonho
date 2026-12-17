@@ -110,10 +110,10 @@ export default function StaffPage() {
         代表は松永ケビンです。清水裕基は留学コーディネーター / サッカーサポート、ウェリントン・モンテイロはスペシャルアドバイザーです。
       </p>
 
-      <div className="mt-8 border-t border-[#d9d1c3]">
+      <div className="mt-8 border-t border-[#d5e6dc]">
         {staff.map((s) => (
-          <article key={s.name} className="grid gap-4 border-b border-[#d9d1c3] py-8 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
-            <div className="relative h-28 w-28 overflow-hidden bg-[#e7e1d4]">
+          <article key={s.name} className="grid gap-4 border-b border-[#d5e6dc] py-8 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+            <div className="relative h-28 w-28 overflow-hidden bg-[#e7f3ec]">
               {s.image ? (
                 <Image
                   src={s.image}
@@ -125,13 +125,13 @@ export default function StaffPage() {
               ) : null}
             </div>
             <div>
-              <p className="text-sm text-[#5c564c]">{s.furigana}</p>
+              <p className="text-sm text-[#5c6560]">{s.furigana}</p>
               <h2 className="mt-1 text-2xl">{s.name}</h2>
-              {s.nameEn ? <p className="text-sm text-[#5c564c]">{s.nameEn}</p> : null}
+              {s.nameEn ? <p className="text-sm text-[#5c6560]">{s.nameEn}</p> : null}
               <p className="mt-1">{s.role}</p>
-              {s.roleEn ? <p className="text-sm text-[#5c564c]">{s.roleEn}</p> : null}
+              {s.roleEn ? <p className="text-sm text-[#5c6560]">{s.roleEn}</p> : null}
               {s.badge || typeof s.yearsPlayed === "number" ? (
-                <p className="mt-3 text-[#5c564c]">{s.badge ?? `${s.yearsLabel ?? "サッカー歴"} ${s.yearsPlayed}年`}</p>
+                <p className="mt-3 text-[#5c6560]">{s.badge ?? `${s.yearsLabel ?? "サッカー歴"} ${s.yearsPlayed}年`}</p>
               ) : null}
               {s.career && s.career.length > 0 ? <p className="mt-2">{s.career.join("、")}</p> : null}
               {s.bioParagraphs && s.bioParagraphs.length > 0 ? (
@@ -149,7 +149,7 @@ export default function StaffPage() {
                     href={s.external.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 underline decoration-[#c8962e] underline-offset-4"
+                    className="inline-flex min-h-11 items-center gap-1.5 underline decoration-[#009C3B] underline-offset-4"
                   >
                     {s.external.label}
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
