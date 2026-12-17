@@ -20,7 +20,7 @@ export default function SiteHeader() {
     { href: lp("/service"), label: ja ? "サービス内容" : t.nav.service },
     { href: lp("/flow"), label: ja ? "流れ" : t.nav.plans },
     { href: lp("/about/staff"), label: ja ? "スタッフ" : t.nav.staff },
-    { href: lp("/pricing"), label: ja ? "費用について" : "Fees" },
+    { href: lp("/pricing"), label: t.fees },
     { href: lp("/faq"), label: ja ? "よくある質問" : t.nav.faq },
     ...(CLUBS_PUBLISHED ? [{ href: lp("/clubs"), label: ja ? "提携クラブ" : t.nav.clubs }] : []),
     { href: lp("/about/company"), label: ja ? "運営者" : t.nav.company },
@@ -54,17 +54,17 @@ export default function SiteHeader() {
           <LanguageSwitcher compact />
           <button
             type="button"
-            aria-label={t.openMenu}
+            aria-label={open ? t.close : t.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-9 items-center justify-center rounded-full border border-[#009C3B] px-3 text-sm font-bold text-[#007A33]"
           >
-            {open ? (ja ? "閉じる" : "Close") : ja ? "メニュー" : "Menu"}
+            {open ? t.close : t.menu}
           </button>
         </div>
       </div>
       {open ? (
-        <nav aria-label={ja ? "メニュー" : t.openMenu} className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-[#d5e6dc] bg-white">
+        <nav aria-label={t.menu} className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-[#d5e6dc] bg-white">
           <ul className="mx-auto w-full max-w-6xl px-4 pb-4">
             {links.map((item) => (
               <li key={item.href} className="border-b border-[#e7f3ec]">

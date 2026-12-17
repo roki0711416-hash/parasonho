@@ -32,7 +32,7 @@ export default function ServicePageContent() {
           {locale === "ja" ? "流れ" : dict.common.nav.plans}
         </Link>
         <Link href={lp("/pricing")} className="underline decoration-[#009C3B] underline-offset-4">
-          {locale === "ja" ? "費用について" : "Fees"}
+          {dict.common.fees}
         </Link>
         <Link href={lp("/contact")} className="underline decoration-[#009C3B] underline-offset-4">
           {dict.common.nav.contact}

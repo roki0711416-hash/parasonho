@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import ClubDetailPageContent from "../../../components/ClubDetailPageContent";
 import { CLUBS_PUBLISHED, getClubBySlug, getClubSlugs } from "../../../lib/clubs";
+import { presentClub } from "../../../lib/clubs-locale";
 import { isLocale, locales } from "../../../lib/i18n/config";
 import { pageMetadata } from "../../../lib/i18n/metadata";
 import type { Metadata } from "next";
@@ -21,7 +22,8 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const club = getClubBySlug(slug);
   if (!club) return {};
-  return pageMetadata(locale, `/clubs/${slug}`, club.metaTitle, club.metaDescription);
+  const shown = presentClub(club, locale);
+  return pageMetadata(locale, `/clubs/${slug}`, shown.metaTitle, shown.metaDescription);
 }
 
 export default async function ClubDetailPage({
