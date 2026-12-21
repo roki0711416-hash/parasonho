@@ -70,7 +70,7 @@ export default function PartnerServices({
 }) {
   const showLanguageNote = locale !== "ja";
   const cards = (
-    <div className={variant === "home" ? "mt-6 grid gap-4 lg:grid-cols-2" : "mt-6 grid gap-4"}>
+    <div className="mt-6 grid max-w-2xl gap-4">
       {partnerIds.map((id) => (
         <PartnerCard key={id} id={id} copy={copy} tone={variant} />
       ))}
